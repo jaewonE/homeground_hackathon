@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { ADMINS, EMPLOYEES } from '@/data/master'
 import { CarFront, ShieldCheck, UserRound } from 'lucide-react'
 import { useSession } from '@/lib/session'
@@ -88,6 +88,12 @@ function Home() {
           </Button>
         </section>
       </div>
+      <Link
+        to='/m'
+        className='self-start text-[15px] font-semibold text-primary hover:underline'
+      >
+        휴대폰 화면(모바일) 열기
+      </Link>
     </div>
   )
 }

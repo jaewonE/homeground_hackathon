@@ -97,6 +97,12 @@ export const api = {
   async trip(id: string): Promise<Trip | undefined> {
     return store.trips.find((t) => t.id === id)
   },
+  async addTrip(t: Omit<Trip, 'id' | 'createdAt'>): Promise<Trip> {
+    const nt: Trip = { ...t, id: nid('T'), createdAt: now() }
+    store = { ...store, trips: [...store.trips, nt] }
+    persist()
+    return nt
+  },
   async updateTrip(id: string, patch: Partial<Trip>): Promise<void> {
     store = {
       ...store,

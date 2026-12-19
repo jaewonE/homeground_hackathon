@@ -1,3 +1,7 @@
+import { readTakenAt } from './exif'
+import { nowLocal } from './format'
+import type { OdoReading } from './types'
+
 export interface OdoResult {
   odo: number | null
   confidence: number
@@ -44,4 +48,39 @@ export async function toThumb(file: Blob, max = 1100): Promise<string> {
   c.height = Math.round(bmp.height * s)
   c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height)
   return c.toDataURL('image/jpeg', 0.78)
+}
+
+export const emptyReading = (): OdoReading => ({
+  photo: null,
+  photoHash: null,
+  aiValue: null,
+  aiConfidence: null,
+  finalValue: null,
+  takenAt: null,
+  uploadedAt: null,
+})
+
+/** 사진 한 장 → 썸네일·해시·촬영시각·AI 인식값까지 채운 OdoReading. 인식 실패는 finalValue=null(0km 저장 금지). */
+export async function readingFromPhoto(
+  file: File
+): Promise<{ reading: OdoReading; result: OdoResult }> {
+  const [photo, photoHash, takenAt] = await Promise.all([
+    toThumb(file),
+    hashBlob(file),
+    readTakenAt(file),
+  ])
+  const result = await readOdo(file)
+  return {
+    result,
+    reading: {
+      photo,
+      photoHash,
+      aiValue: result.odo,
+      aiConfidence: result.odo == null ? null : result.confidence,
+      aiAt: nowLocal(),
+      finalValue: result.odo,
+      takenAt,
+      uploadedAt: nowLocal(),
+    },
+  }
 }

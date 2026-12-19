@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as EmployeeRouteRouteImport } from './routes/employee/route'
+import { Route as MRouteRouteImport } from './routes/m/route'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminMaintenanceRouteImport } from './routes/admin/maintenance'
 import { Route as AdminReservationsRouteImport } from './routes/admin/reservations'
@@ -19,7 +20,12 @@ import { Route as AdminStatsRouteImport } from './routes/admin/stats'
 import { Route as AdminTripsRouteImport } from './routes/admin/trips'
 import { Route as EmployeeIndexRouteImport } from './routes/employee/index'
 import { Route as EmployeeReservationsRouteImport } from './routes/employee/reservations'
+import { Route as MIndexRouteImport } from './routes/m/index'
+import { Route as MHistoryRouteImport } from './routes/m/history'
+import { Route as MLoginRouteImport } from './routes/m/login'
+import { Route as MReservationsRouteImport } from './routes/m/reservations'
 import { Route as AdminTripsIdRouteImport } from './routes/admin/trips.$id'
+import { Route as MTripIdRouteImport } from './routes/m/trip.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,6 +40,11 @@ const AdminRouteRoute = AdminRouteRouteImport.update({
 const EmployeeRouteRoute = EmployeeRouteRouteImport.update({
   id: '/employee',
   path: '/employee',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MRouteRoute = MRouteRouteImport.update({
+  id: '/m',
+  path: '/m',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -71,24 +82,55 @@ const EmployeeReservationsRoute = EmployeeReservationsRouteImport.update({
   path: '/reservations',
   getParentRoute: () => EmployeeRouteRoute,
 } as any)
+const MIndexRoute = MIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MRouteRoute,
+} as any)
+const MHistoryRoute = MHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => MRouteRoute,
+} as any)
+const MLoginRoute = MLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => MRouteRoute,
+} as any)
+const MReservationsRoute = MReservationsRouteImport.update({
+  id: '/reservations',
+  path: '/reservations',
+  getParentRoute: () => MRouteRoute,
+} as any)
 const AdminTripsIdRoute = AdminTripsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
   getParentRoute: () => AdminTripsRoute,
+} as any)
+const MTripIdRoute = MTripIdRouteImport.update({
+  id: '/trip/$id',
+  path: '/trip/$id',
+  getParentRoute: () => MRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
   '/employee': typeof EmployeeRouteRouteWithChildren
+  '/m': typeof MRouteRouteWithChildren
   '/admin/maintenance': typeof AdminMaintenanceRoute
   '/admin/reservations': typeof AdminReservationsRoute
   '/admin/stats': typeof AdminStatsRoute
   '/admin/trips': typeof AdminTripsRouteWithChildren
   '/employee/reservations': typeof EmployeeReservationsRoute
+  '/m/history': typeof MHistoryRoute
+  '/m/login': typeof MLoginRoute
+  '/m/reservations': typeof MReservationsRoute
   '/admin/': typeof AdminIndexRoute
   '/employee/': typeof EmployeeIndexRoute
+  '/m/': typeof MIndexRoute
   '/admin/trips/$id': typeof AdminTripsIdRoute
+  '/m/trip/$id': typeof MTripIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -97,23 +139,34 @@ export interface FileRoutesByTo {
   '/admin/stats': typeof AdminStatsRoute
   '/admin/trips': typeof AdminTripsRouteWithChildren
   '/employee/reservations': typeof EmployeeReservationsRoute
+  '/m/history': typeof MHistoryRoute
+  '/m/login': typeof MLoginRoute
+  '/m/reservations': typeof MReservationsRoute
   '/admin': typeof AdminIndexRoute
   '/employee': typeof EmployeeIndexRoute
+  '/m': typeof MIndexRoute
   '/admin/trips/$id': typeof AdminTripsIdRoute
+  '/m/trip/$id': typeof MTripIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
   '/employee': typeof EmployeeRouteRouteWithChildren
+  '/m': typeof MRouteRouteWithChildren
   '/admin/maintenance': typeof AdminMaintenanceRoute
   '/admin/reservations': typeof AdminReservationsRoute
   '/admin/stats': typeof AdminStatsRoute
   '/admin/trips': typeof AdminTripsRouteWithChildren
   '/employee/reservations': typeof EmployeeReservationsRoute
+  '/m/history': typeof MHistoryRoute
+  '/m/login': typeof MLoginRoute
+  '/m/reservations': typeof MReservationsRoute
   '/admin/': typeof AdminIndexRoute
   '/employee/': typeof EmployeeIndexRoute
+  '/m/': typeof MIndexRoute
   '/admin/trips/$id': typeof AdminTripsIdRoute
+  '/m/trip/$id': typeof MTripIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,14 +174,20 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/employee'
+    | '/m'
     | '/admin/maintenance'
     | '/admin/reservations'
     | '/admin/stats'
     | '/admin/trips'
     | '/employee/reservations'
+    | '/m/history'
+    | '/m/login'
+    | '/m/reservations'
     | '/admin/'
     | '/employee/'
+    | '/m/'
     | '/admin/trips/$id'
+    | '/m/trip/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -137,28 +196,40 @@ export interface FileRouteTypes {
     | '/admin/stats'
     | '/admin/trips'
     | '/employee/reservations'
+    | '/m/history'
+    | '/m/login'
+    | '/m/reservations'
     | '/admin'
     | '/employee'
+    | '/m'
     | '/admin/trips/$id'
+    | '/m/trip/$id'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/employee'
+    | '/m'
     | '/admin/maintenance'
     | '/admin/reservations'
     | '/admin/stats'
     | '/admin/trips'
     | '/employee/reservations'
+    | '/m/history'
+    | '/m/login'
+    | '/m/reservations'
     | '/admin/'
     | '/employee/'
+    | '/m/'
     | '/admin/trips/$id'
+    | '/m/trip/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRouteRoute: typeof AdminRouteRouteWithChildren
   EmployeeRouteRoute: typeof EmployeeRouteRouteWithChildren
+  MRouteRoute: typeof MRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -182,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/employee'
       fullPath: '/employee'
       preLoaderRoute: typeof EmployeeRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/m': {
+      id: '/m'
+      path: '/m'
+      fullPath: '/m'
+      preLoaderRoute: typeof MRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -233,12 +311,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EmployeeReservationsRouteImport
       parentRoute: typeof EmployeeRouteRoute
     }
+    '/m/': {
+      id: '/m/'
+      path: '/'
+      fullPath: '/m/'
+      preLoaderRoute: typeof MIndexRouteImport
+      parentRoute: typeof MRouteRoute
+    }
+    '/m/history': {
+      id: '/m/history'
+      path: '/history'
+      fullPath: '/m/history'
+      preLoaderRoute: typeof MHistoryRouteImport
+      parentRoute: typeof MRouteRoute
+    }
+    '/m/login': {
+      id: '/m/login'
+      path: '/login'
+      fullPath: '/m/login'
+      preLoaderRoute: typeof MLoginRouteImport
+      parentRoute: typeof MRouteRoute
+    }
+    '/m/reservations': {
+      id: '/m/reservations'
+      path: '/reservations'
+      fullPath: '/m/reservations'
+      preLoaderRoute: typeof MReservationsRouteImport
+      parentRoute: typeof MRouteRoute
+    }
     '/admin/trips/$id': {
       id: '/admin/trips/$id'
       path: '/$id'
       fullPath: '/admin/trips/$id'
       preLoaderRoute: typeof AdminTripsIdRouteImport
       parentRoute: typeof AdminTripsRoute
+    }
+    '/m/trip/$id': {
+      id: '/m/trip/$id'
+      path: '/trip/$id'
+      fullPath: '/m/trip/$id'
+      preLoaderRoute: typeof MTripIdRouteImport
+      parentRoute: typeof MRouteRoute
     }
   }
 }
@@ -289,10 +402,30 @@ const EmployeeRouteRouteWithChildren = EmployeeRouteRoute._addFileChildren(
   EmployeeRouteRouteChildren,
 )
 
+interface MRouteRouteChildren {
+  MHistoryRoute: typeof MHistoryRoute
+  MLoginRoute: typeof MLoginRoute
+  MReservationsRoute: typeof MReservationsRoute
+  MIndexRoute: typeof MIndexRoute
+  MTripIdRoute: typeof MTripIdRoute
+}
+
+const MRouteRouteChildren: MRouteRouteChildren = {
+  MHistoryRoute: MHistoryRoute,
+  MLoginRoute: MLoginRoute,
+  MReservationsRoute: MReservationsRoute,
+  MIndexRoute: MIndexRoute,
+  MTripIdRoute: MTripIdRoute,
+}
+
+const MRouteRouteWithChildren =
+  MRouteRoute._addFileChildren(MRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRouteRoute: AdminRouteRouteWithChildren,
   EmployeeRouteRoute: EmployeeRouteRouteWithChildren,
+  MRouteRoute: MRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

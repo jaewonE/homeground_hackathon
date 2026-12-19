@@ -7,7 +7,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     component: () => (
       <>
         <Outlet />
-        <Toaster duration={3000} />
+        <Toaster duration={3000} mobileOffset={{ bottom: 88 }} />
       </>
     ),
     notFoundComponent: () => (
