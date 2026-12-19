@@ -107,7 +107,7 @@ function MyRecords() {
             {[
               ['기록', `${rows.length}건`],
               ['운행거리', `${km(sum.km)}km`],
-              ['정산 합계', `${won(sum.amount)}원`],
+              [`정산 합계 (${won(unitPrice)}원/km)`, `${won(sum.amount)}원`],
             ].map(([k, v]) => (
               <div key={k} className='px-6 first:pl-0 last:pr-0'>
                 <dt className='text-[14px] text-muted-foreground'>{k}</dt>
@@ -217,10 +217,6 @@ function MyRecords() {
           </Table>
         )}
       </section>
-      <p className='mt-3 px-1 text-[14px] text-muted-foreground'>
-        유류환산 단가 {won(unitPrice)}원/km · 엑셀은 제공된 개인차량 경비 정산서
-        양식 그대로 내려받습니다
-      </p>
     </>
   )
 }

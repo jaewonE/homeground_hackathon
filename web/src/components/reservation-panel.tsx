@@ -17,6 +17,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { Empty, PageHeader, SectionHeader } from '@/components/app-shell'
+import { confirmAsk } from '@/components/confirm'
 import { Field, NativeSelect, Two } from '@/components/form'
 
 const tomorrow = (h: number) => {
@@ -282,9 +283,11 @@ export function ReservationPanel({
                             variant='outline'
                             onClick={async () => {
                               if (
-                                !confirm(
-                                  `${plate(r.vehicleId)} ${dt(r.startAt)} 예약을 취소할까요?`
-                                )
+                                !(await confirmAsk({
+                                  title: `${plate(r.vehicleId)} ${dt(r.startAt)} 예약을 취소할까요?`,
+                                  action: '예약 취소',
+                                  danger: true,
+                                }))
                               )
                                 return
                               await api.cancelReservation(r.id)

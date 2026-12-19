@@ -31,9 +31,6 @@ function Home() {
         </span>
         <div>
           <h1 className='text-[30px] leading-[38px]'>법인차량 운행일지</h1>
-          <p className='text-muted-foreground'>
-            계기판 사진으로 운행을 기록하고, 차량 예약까지 한곳에서
-          </p>
         </div>
       </div>
 

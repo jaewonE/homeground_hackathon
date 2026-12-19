@@ -37,7 +37,7 @@ export function PhotoThumb({
           <img
             src={src}
             alt={title}
-            className={`size-full ${contain ? 'bg-black object-contain' : 'object-cover'}`}
+            className={`size-full ${contain ? 'bg-muted object-contain' : 'object-cover'}`}
           />
         </button>
       </DialogTrigger>
@@ -45,7 +45,7 @@ export function PhotoThumb({
         <DialogHeader>
           <DialogTitle className='text-xl'>{title}</DialogTitle>
         </DialogHeader>
-        <div className='max-h-[78vh] overflow-auto rounded-xl border border-border bg-black'>
+        <div className='max-h-[78vh] overflow-auto rounded-xl border border-border bg-muted'>
           <img src={src} alt={title} className='mx-auto max-h-[75vh]' />
         </div>
       </DialogContent>

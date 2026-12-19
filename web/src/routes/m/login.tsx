@@ -20,7 +20,6 @@ function Login() {
         </span>
         <div>
           <h1 className='text-[26px] leading-9'>법인차량 운행일지</h1>
-          <p className='text-muted-foreground'>사원용 모바일</p>
         </div>
       </div>
       <section className='glass flex flex-col gap-5 !p-5'>
@@ -34,8 +33,7 @@ function Login() {
           </MSelect>
         </MField>
         <Button
-          size='lg'
-          className='h-12'
+          className='h-[52px] text-base font-semibold'
           onClick={() => {
             login('employee', who)
             navigate({ to: '/m' })

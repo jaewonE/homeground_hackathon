@@ -33,8 +33,8 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
       ? path === t.to || path === `${t.to}/` || path.startsWith('/m/trip')
       : path.startsWith(t.to)
   return (
-    <div className='mx-auto flex min-h-svh w-full max-w-[480px] flex-col'>
-      <header className='sticky top-0 z-20 flex h-14 items-center gap-2.5 bg-background/90 px-4 backdrop-blur'>
+    <div className='mx-auto flex min-h-svh w-full max-w-[640px] flex-col'>
+      <header className='sticky top-0 z-20 flex h-14 items-center gap-2.5 bg-background px-5'>
         <span className='flex size-8 items-center justify-center rounded-[10px] bg-primary text-white'>
           <CarFront className='size-[18px]' />
         </span>
@@ -57,11 +57,11 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
           </button>
         </span>
       </header>
-      <main className='page-fade flex flex-1 flex-col gap-5 px-4 pt-2 pb-28'>
+      <main className='page-fade flex flex-1 flex-col gap-6 px-5 pt-2 pb-28'>
         {children}
       </main>
-      <nav className='fixed inset-x-0 bottom-0 z-20 border-t border-border bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur'>
-        <div className='mx-auto grid max-w-[480px] grid-cols-3'>
+      <nav className='fixed inset-x-0 bottom-0 z-20 border-t border-white/80 bg-white/20 pb-[env(safe-area-inset-bottom)] shadow-[0_-9px_20px_rgba(33,102,203,0.08)] backdrop-blur-[20px]'>
+        <div className='mx-auto grid max-w-[640px] grid-cols-3'>
           {TABS.map((t) => {
             const on = active(t)
             return (
@@ -71,7 +71,7 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
                 className={`flex h-16 flex-col items-center justify-center gap-1 text-[13px] font-semibold ${on ? 'text-primary' : 'text-muted-foreground'}`}
               >
                 <span
-                  className={`flex h-7 w-14 items-center justify-center rounded-full transition-colors duration-150 ${on ? 'bg-primary/10' : ''}`}
+                  className={`flex h-7 w-14 items-center justify-center rounded-full transition-colors duration-150 ${on ? 'bg-secondary text-primary' : ''}`}
                 >
                   <t.Icon className='size-[22px]' />
                 </span>
@@ -134,7 +134,7 @@ export function MField({
 }
 
 /** 모바일용 큰 입력창(높이 48) */
-export const mInput = 'h-12 text-base'
+export const mInput = 'h-14 px-4 text-base'
 
 export function MInput(props: React.ComponentProps<typeof Input>) {
   return <Input {...props} className={`${mInput} ${props.className ?? ''}`} />
@@ -147,7 +147,7 @@ export function MSelect({
   return (
     <select
       {...props}
-      className={`h-12 w-full min-w-0 rounded-xl border border-input bg-white/70 px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30 ${className ?? ''}`}
+      className={`h-14 w-full min-w-0 rounded-xl border border-input bg-white/70 px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30 ${className ?? ''}`}
     />
   )
 }
@@ -274,7 +274,7 @@ export function OdoCapture({
         <img
           src={value.photo}
           alt={title}
-          className='h-48 w-full rounded-xl bg-black object-contain'
+          className='h-48 w-full rounded-xl border border-border bg-muted object-contain'
         />
       ) : (
         <button

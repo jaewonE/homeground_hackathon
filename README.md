@@ -83,7 +83,7 @@ docs/mobile-design.md  모바일 디자인 기준(색·글자·간격·화면·�
 ```
 
 기술: Vite, React 19, TypeScript, Tailwind v4, shadcn/Radix UI, TanStack Router·Query, zustand, exceljs, recharts.
-디자인은 `enscape_design_guide.md` 기준입니다(주색 `#003B90`, 글래스 패널, Pretendard).
+디자인은 `enscape_design_guide.md` 기준입니다(주색 `#003B90`, 글래스 패널, Pretendard). 준수 여부와 알려진 차이는 [docs/design-audit.md](docs/design-audit.md).
 
 ## 데이터 저장 (현재 한계)
 

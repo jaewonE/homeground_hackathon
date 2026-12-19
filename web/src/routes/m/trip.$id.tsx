@@ -8,6 +8,7 @@ import { useRefresh, useSettings, useTrips, useVehicles } from '@/lib/hooks'
 import type { Extra, Fuel, OdoReading, Trip } from '@/lib/types'
 import { analyzeTrip, tripDistance, worst } from '@/lib/validators'
 import { Button } from '@/components/ui/button'
+import { confirmAsk } from '@/components/confirm'
 import { IssueList } from '@/components/issue-list'
 import {
   MField,
@@ -111,7 +112,15 @@ function Body({ trip }: { trip: Trip }) {
   }
 
   async function cancelStart() {
-    if (!confirm('출발 기록을 취소할까요? 입력한 내용이 삭제됩니다.')) return
+    if (
+      !(await confirmAsk({
+        title: '출발 기록을 취소할까요?',
+        body: '입력한 내용이 삭제됩니다.',
+        action: '출발 취소',
+        danger: true,
+      }))
+    )
+      return
     await api.removeTrip(trip.id)
     await refresh()
     toast.success('출발 기록을 취소했습니다')
@@ -251,10 +260,18 @@ function Body({ trip }: { trip: Trip }) {
             </MField>
           </MSection>
           {costs}
-          <Button size='lg' className='h-12' disabled={saving} onClick={finish}>
+          <Button
+            className='h-[52px] text-base font-semibold'
+            disabled={saving}
+            onClick={finish}
+          >
             운행 종료
           </Button>
-          <Button variant='ghost' className='h-11' onClick={cancelStart}>
+          <Button
+            variant='ghost'
+            className='h-[52px] text-base font-semibold'
+            onClick={cancelStart}
+          >
             출발 기록 취소
           </Button>
         </>
@@ -284,7 +301,7 @@ function Body({ trip }: { trip: Trip }) {
           {costs}
           <Button
             variant='secondary'
-            className='h-12'
+            className='h-[52px] text-base font-semibold'
             disabled={saving}
             onClick={saveCosts}
           >

@@ -61,7 +61,7 @@ function Running({ trip }: { trip: Trip }) {
           </span>
           <span className='text-muted-foreground'>km</span>
         </div>
-        <Button asChild size='lg' className='h-12'>
+        <Button asChild className='h-[52px] text-base font-semibold'>
           <Link to='/m/trip/$id' params={{ id: trip.id }}>
             도착 기록하기 <ChevronRight />
           </Link>
@@ -245,7 +245,7 @@ function StartForm() {
             />
             <Button
               variant='secondary'
-              className='h-11'
+              className='h-[52px] text-base font-semibold'
               disabled={!plate.trim() || !model.trim()}
               onClick={addPersonal}
             >
@@ -296,8 +296,7 @@ function StartForm() {
       </MSection>
 
       <Button
-        size='lg'
-        className='h-12'
+        className='h-[52px] text-base font-semibold'
         disabled={saving}
         onClick={submit}
         aria-disabled={!!missing}

@@ -16,6 +16,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { Empty, PageHeader, SectionHeader } from '@/components/app-shell'
+import { confirmAsk } from '@/components/confirm'
 import { Field } from '@/components/form'
 import { KindBadge } from '@/components/status-badge'
 
@@ -158,9 +159,11 @@ function VehicleList() {
                           variant='outline'
                           onClick={async () => {
                             if (
-                              !confirm(
-                                `${v.plate} (${v.model}) 차량을 삭제할까요?`
-                              )
+                              !(await confirmAsk({
+                                title: `${v.plate} (${v.model}) 차량을 삭제할까요?`,
+                                action: '삭제',
+                                danger: true,
+                              }))
                             )
                               return
                             try {

@@ -173,7 +173,7 @@ function Maintenance() {
                               width: `${Math.min(100, (s.used / p.intervalKm) * 100)}%`,
                               background:
                                 s.level === 'over'
-                                  ? '#DC2626'
+                                  ? '#F43F5E'
                                   : s.level === 'soon'
                                     ? '#F59E0B'
                                     : '#003B90',

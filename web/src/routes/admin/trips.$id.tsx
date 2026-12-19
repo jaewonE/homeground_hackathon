@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { PageHeader } from '@/components/app-shell'
+import { confirmAsk } from '@/components/confirm'
 import { Field, NativeSelect } from '@/components/form'
 import { PhotoThumb } from '@/components/image-dialog'
 import { IssueList } from '@/components/issue-list'
@@ -219,9 +220,17 @@ function TripDetail() {
           }
         >
           <Button
-            variant='outline'
+            variant='destructive'
             onClick={async () => {
-              if (!confirm('이 운행 기록을 삭제할까요?')) return
+              if (
+                !(await confirmAsk({
+                  title: '이 운행 기록을 삭제할까요?',
+                  body: '삭제하면 되돌릴 수 없습니다.',
+                  action: '삭제',
+                  danger: true,
+                }))
+              )
+                return
               await api.removeTrip(t.id)
               await refresh()
               navigate({ to: '/admin/trips' })

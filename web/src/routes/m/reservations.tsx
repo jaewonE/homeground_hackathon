@@ -9,6 +9,7 @@ import { useSession } from '@/lib/session'
 import { overlaps } from '@/lib/validators'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { confirmAsk } from '@/components/confirm'
 import { MField, MInput, MSection, MTitle } from '@/components/mobile'
 
 export const Route = createFileRoute('/m/reservations')({
@@ -139,7 +140,7 @@ function Reservations() {
             onChange={(e) => setPurpose(e.target.value)}
           />
         </MField>
-        <Button size='lg' className='h-12' onClick={submit}>
+        <Button className='h-[52px] text-base font-semibold' onClick={submit}>
           예약하기
         </Button>
       </MSection>
@@ -167,9 +168,15 @@ function Reservations() {
                 </div>
                 <Button
                   variant='outline'
-                  size='sm'
+                  className='h-11'
                   onClick={async () => {
-                    if (!confirm(`${plate(r.vehicleId)} 예약을 취소할까요?`))
+                    if (
+                      !(await confirmAsk({
+                        title: `${plate(r.vehicleId)} 예약을 취소할까요?`,
+                        action: '예약 취소',
+                        danger: true,
+                      }))
+                    )
                       return
                     await api.cancelReservation(r.id)
                     toast.success('예약을 취소했습니다')

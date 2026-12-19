@@ -8,14 +8,16 @@ export const Route = createFileRoute('/m')({
     if (!onLogin && useSession.getState().role !== 'employee')
       throw redirect({ to: '/m/login' })
   },
-  component: () => {
-    const role = useSession((s) => s.role)
-    return role === 'employee' ? (
-      <MobileShell>
-        <Outlet />
-      </MobileShell>
-    ) : (
-      <Outlet />
-    )
-  },
+  component: MobileLayout,
 })
+
+function MobileLayout() {
+  const role = useSession((s) => s.role)
+  return role === 'employee' ? (
+    <MobileShell>
+      <Outlet />
+    </MobileShell>
+  ) : (
+    <Outlet />
+  )
+}
