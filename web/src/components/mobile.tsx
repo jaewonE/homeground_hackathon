@@ -152,6 +152,31 @@ export function MSelect({
   )
 }
 
+/** 운행 진행 단계: 출발 기록 → 운행 중 → 도착 기록 */
+export function TripSteps({ current }: { current: 0 | 1 | 2 }) {
+  const steps = ['출발 기록', '운행 중', '도착 기록']
+  return (
+    <ol className='flex items-center gap-2' aria-label='운행 단계'>
+      {steps.map((label, i) => {
+        const done = i < current
+        const on = i === current
+        return (
+          <li key={label} className='flex flex-1 flex-col gap-1.5'>
+            <span
+              className={`h-1.5 rounded-full ${done || on ? 'bg-primary' : 'bg-border'} ${on ? 'opacity-100' : done ? 'opacity-45' : ''}`}
+            />
+            <span
+              className={`text-[13px] ${on ? 'font-bold text-primary' : 'font-medium text-muted-foreground'}`}
+            >
+              {label}
+            </span>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
 /** 큰 두 갈래 선택(법인/개인 등) */
 export function Segment<T extends string>({
   options,
@@ -260,6 +285,9 @@ export function OdoCapture({
         >
           <Camera className='size-8' />
           <span className='text-base font-semibold'>계기판 사진 촬영</span>
+          <span className='px-6 text-center text-[13px] leading-5 text-muted-foreground'>
+            계기판 전체가 보이게, 빛 반사 없이 찍어 주세요
+          </span>
         </button>
       )}
       {busy && (

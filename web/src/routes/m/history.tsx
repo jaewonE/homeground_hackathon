@@ -24,11 +24,16 @@ function History() {
       <MTitle title='내 기록' />
       <MSection>
         <div className='grid grid-cols-3 divide-x divide-border text-center'>
-          <Stat label='운행 건수' value={`${mine.length}건`} />
-          <Stat label='개인차량 거리' value={`${persKm.toLocaleString()}km`} />
+          <Stat label='운행 건수' value={`${mine.length}`} unit='건' />
+          <Stat
+            label='개인차량 거리'
+            value={persKm.toLocaleString()}
+            unit='km'
+          />
           <Stat
             label='유류환산'
-            value={`${(persKm * unitPrice).toLocaleString()}원`}
+            value={(persKm * unitPrice).toLocaleString()}
+            unit='원'
           />
         </div>
       </MSection>
@@ -83,11 +88,24 @@ function History() {
   )
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({
+  label,
+  value,
+  unit,
+}: {
+  label: string
+  value: string
+  unit: string
+}) {
   return (
-    <div className='px-2'>
+    <div className='px-1'>
       <div className='text-[13px] text-muted-foreground'>{label}</div>
-      <div className='tabular text-lg font-semibold text-title'>{value}</div>
+      <div className='whitespace-nowrap'>
+        <span className='tabular text-lg font-semibold text-title'>
+          {value}
+        </span>
+        <span className='ml-0.5 text-[13px] text-muted-foreground'>{unit}</span>
+      </div>
     </div>
   )
 }

@@ -79,6 +79,7 @@ web/src/
   lib/exif.ts       JPEG 촬영 시각 읽기
   data/seed.ts      시연용 시드(차량 6대 + 개인 3대, 운행 약 74건, 이상 기록 포함)
 docs/api.md         OCR API 명세 + Flutter 연동용 데이터 API 제안
+docs/mobile-design.md  모바일 디자인 기준(색·글자·간격·화면·동작 규칙) + docs/mobile/ 스크린샷
 ```
 
 기술: Vite, React 19, TypeScript, Tailwind v4, shadcn/Radix UI, TanStack Router·Query, zustand, exceljs, recharts.
@@ -94,6 +95,7 @@ docs/api.md         OCR API 명세 + Flutter 연동용 데이터 API 제안
 
 웹 `/m`은 휴대폰 화면 흐름을 검증한 **시안**입니다. 실제 모바일은 Flutter(Android·iOS 공용)로 만들 예정이며,
 그때는 서버에 저장소 API가 필요합니다([docs/api.md](docs/api.md) 2절).
+디자인 값과 화면 구성은 [docs/mobile-design.md](docs/mobile-design.md), 스크린샷은 `docs/mobile/`에 있습니다.
 시안의 화면 순서와 경고 문구는 그대로 옮길 수 있습니다.
 
 ## 자료 취급

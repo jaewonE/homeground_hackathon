@@ -20,6 +20,7 @@ import {
   MTitle,
   OdoCapture,
   Segment,
+  TripSteps,
 } from '@/components/mobile'
 
 export const Route = createFileRoute('/m/')({ component: MobileHome })
@@ -41,6 +42,7 @@ function Running({ trip }: { trip: Trip }) {
   return (
     <>
       <MTitle title='운행 중' />
+      <TripSteps current={1} />
       <MSection>
         <div className='flex items-start justify-between gap-3'>
           <div>
@@ -176,6 +178,7 @@ function StartForm() {
   return (
     <>
       <MTitle title='운행 시작' />
+      <TripSteps current={0} />
       <MSection title='1. 차량'>
         <Segment
           options={[
@@ -203,14 +206,14 @@ function StartForm() {
                 type='button'
                 disabled={!!busy}
                 onClick={() => setVehicleId(v.id)}
-                className={`flex min-h-14 items-center justify-between rounded-xl border px-4 text-left transition-colors duration-150 disabled:opacity-55 ${
+                className={`flex h-[52px] items-center justify-between rounded-xl border px-4 text-left transition-colors duration-150 disabled:opacity-55 ${
                   on
                     ? 'border-primary bg-primary/10'
                     : 'border-border bg-white/60'
                 }`}
               >
-                <span>
-                  <span className='block text-base font-semibold text-title'>
+                <span className='flex items-baseline gap-2'>
+                  <span className='text-base font-semibold text-title'>
                     {v.plate}
                   </span>
                   <span className='text-[14px] text-muted-foreground'>

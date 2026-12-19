@@ -109,14 +109,14 @@ function Reservations() {
                 type='button'
                 disabled={!!hit}
                 onClick={() => setVehicleId(v.id)}
-                className={`flex min-h-14 items-center justify-between rounded-xl border px-4 text-left transition-colors duration-150 disabled:opacity-60 ${
+                className={`flex h-[52px] items-center justify-between rounded-xl border px-4 text-left transition-colors duration-150 disabled:opacity-60 ${
                   vehicleId === v.id
                     ? 'border-primary bg-primary/10'
                     : 'border-border bg-white/60'
                 }`}
               >
-                <span>
-                  <span className='block text-base font-semibold text-title'>
+                <span className='flex items-baseline gap-2'>
+                  <span className='text-base font-semibold text-title'>
                     {v.plate}
                   </span>
                   <span className='text-[14px] text-muted-foreground'>

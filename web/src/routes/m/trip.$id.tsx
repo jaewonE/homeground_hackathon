@@ -16,6 +16,7 @@ import {
   MSelect,
   MTitle,
   OdoCapture,
+  TripSteps,
 } from '@/components/mobile'
 import { TripStateBadge } from '@/components/status-badge'
 
@@ -199,6 +200,7 @@ function Body({ trip }: { trip: Trip }) {
         title={isOpen ? '도착 기록' : '운행 기록'}
         right={!isOpen && <TripStateBadge state={worst(issues)} />}
       />
+      {isOpen && <TripSteps current={2} />}
       <MSection>
         <div className='text-xl font-semibold text-title'>
           {v?.plate} {v?.model}
