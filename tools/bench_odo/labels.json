@@ -1,0 +1,858 @@
+{
+  "benchmark_name": "Homeground Hackathon Vehicle Odometer OCR Benchmark",
+  "created_at": "2026-12-19",
+  "summary": {
+    "official_dev": 13,
+    "huggingface_hendry64_odometer": 24,
+    "wikimedia_commons": 6,
+    "stress_rotation_no_exif": 6,
+    "total_primary": 43,
+    "total_with_stress": 49
+  },
+  "samples": [
+    {
+      "id": "off_01",
+      "path": "오피셜/개발용/1-1. 차량계기판 이미지.jpg",
+      "expected_odo": 30357,
+      "source_group": "official_dev",
+      "cluster_desc": "BMW 디지털 클러스터 (Total 30357 km / 구간 30346.5 km, EXIF 회전=6)",
+      "sha256": "ec452976811b6203e83b6237527fcf651460b3317a1e9250c2d3a3890345b5d3",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "off_02",
+      "path": "오피셜/개발용/2-1. 차량계기판 이미지.jpg",
+      "expected_odo": 4640,
+      "source_group": "official_dev",
+      "cluster_desc": "현대·기아 파노라믹 디지털 클러스터 (우하단 4640km 단독, 좌하단 주행가능 345km)",
+      "sha256": "a839f416c7894dd6927488ea5e595876d9067f2293926378a050a4f1faca47c3",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "off_03",
+      "path": "오피셜/개발용/3-1. 차량계기판 이미지.jpg",
+      "expected_odo": 51728,
+      "source_group": "official_dev",
+      "cluster_desc": "기아 아날로그+중앙 소형 흑백 LCD (51728 km 소형 폰트, 31℃ 병기)",
+      "sha256": "fde4d9303bddec55448ecfbf57483d85e12ea851ff446f10b4da374ee2b96d67",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "off_05",
+      "path": "오피셜/개발용/5-1. 차량계기판 이미지1.jpg",
+      "expected_odo": 17999,
+      "source_group": "official_dev",
+      "cluster_desc": "국산 디지털 클러스터 (가로 비율 1:2 압축 변형본, 우하단 17999km / 좌하단 268km)",
+      "sha256": "fd4945851fbe2c7aaa23087e6994c0235529cf4b60ae49d08ce8ef3505edd4d5",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "off_06",
+      "path": "오피셜/개발용/6-1. 차량계기판 이미지.png",
+      "expected_odo": 4461,
+      "source_group": "official_dev",
+      "cluster_desc": "MINI 원형 OLED 디스플레이 (좌상단 TOTAL 04461 km / 우상단 배터리 178 km)",
+      "sha256": "09aadf4d37dce5499c41190eb6f3d79c4c2c978c541503d86f17d0d44b6a3f5a",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "off_07",
+      "path": "오피셜/개발용/7-1. 차량계기판 이미지.jpg",
+      "expected_odo": 147963,
+      "source_group": "official_dev",
+      "cluster_desc": "현대 아날로그+중앙 세로형 LCD (하단 147963km / 상단 주행가능 721 km)",
+      "sha256": "df6bb7072394b137215ed59eb77b1c460cb98d9b393971b08b629ce606b3e58d",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "off_09",
+      "path": "오피셜/개발용/9-1. 차량계기판 이미지.jpg",
+      "expected_odo": 57472,
+      "source_group": "official_dev",
+      "cluster_desc": "국산 디지털 클러스터 주행 중 촬영 (57472km, 속도 58 km/h, EXIF 회전=6)",
+      "sha256": "a8b8bb2be051fdeb075962f3cd1bd6e0266944ad73d2d6127e91a4eb52edc422",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "off_10",
+      "path": "오피셜/개발용/10-1. 차량계기판 이미지.jpg",
+      "expected_odo": 57426,
+      "source_group": "official_dev",
+      "cluster_desc": "국산 디지털 클러스터 정차 촬영 (57426km, 속도 0 km/h, 유리 반사, EXIF 회전=6)",
+      "sha256": "f8a7db5c05d8f1e3da0114d9c70073c859df3f9bc40c7b5ac592ec26951030c3",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "off_11",
+      "path": "오피셜/개발용/11-1. 차량계기판 이미지.jpg",
+      "expected_odo": 30252,
+      "source_group": "official_dev",
+      "cluster_desc": "현대·기아 EV 파노라믹 클러스터 (야간 모션 블러, 우하단 30252km / 중앙 325km / 거리 47.2km)",
+      "sha256": "d6fe8346a0b9971b1e383d34fe7b6c8b67c20051a9dd41cf292cc161f0bfaeeb",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "off_12",
+      "path": "오피셜/개발용/12-1. 차량계기판 이미지.jpg",
+      "expected_odo": 136028,
+      "source_group": "official_dev",
+      "cluster_desc": "국산 세미디지털 우측 LCD (하단 136028km / 주행정보 거리 4.9km, 속도 11km/h)",
+      "sha256": "52dd94d31a8eaff7143d39ca0f1ba21e8c5fbc1eb97a6636db6582914afa0e17",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "off_13",
+      "path": "오피셜/개발용/13-1. 차량계기판 이미지.jpg",
+      "expected_odo": 38100,
+      "source_group": "official_dev",
+      "cluster_desc": "현대·기아 캐릭터 테마 디지털 클러스터 (우하단 38100km / 주행가능 545km, EXIF 회전=6)",
+      "sha256": "3ffde3928923f62d73ba7fdb7b93f4b2ef4dec885d14c03be8a74f55ba191f87",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "off_14",
+      "path": "오피셜/개발용/14-1. 차량계기판 이미지.jpg",
+      "expected_odo": 38100,
+      "source_group": "official_dev",
+      "cluster_desc": "13-1과 동일 파일(SHA-256 일치, 공식 배포 폴더 원본 유지)",
+      "sha256": "3ffde3928923f62d73ba7fdb7b93f4b2ef4dec885d14c03be8a74f55ba191f87",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "off_15",
+      "path": "오피셜/개발용/15-1. 차량계기판 이미지.png",
+      "expected_odo": 78019,
+      "source_group": "official_dev",
+      "cluster_desc": "현대·기아 아날로그+중앙 컬러 LCD (스마트키 경고 팝업 하단 78019km)",
+      "sha256": "91f76157c13cc3530e8e3ce83809956ae984c63df3e539dbe5c1dafd4b70002c",
+      "provenance": {
+        "source_name": "해커톤 공식 제공 개발용 데이터셋 (오피셜/개발용)",
+        "collection_method": "주최측 배포 원본 파일 직접 참조",
+        "url": null,
+        "license": "해커톤 개발·시연 전용 (외부 공개 금지)",
+        "collected_at": "2026-12-18",
+        "verification": "원본 고해상도 이미지 육안 전수 판독"
+      }
+    },
+    {
+      "id": "hf_train_00",
+      "path": "tools/bench_odo/external/hf_train_00.jpg",
+      "expected_odo": 55550,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "녹색 백라이트 LCD (ODO 55550)",
+      "sha256": "59426a2d2d31efa143c9a52c927407fac37210a719097135d72e7336cecefd7b",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=0)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/0/image/image.jpg?Expires=1797652639&Signature=TQ6QW6iy2eWn6tc5b~MhLVPznPcE6~bQ5uh1KIb9llcNr65jVBGio7W4W37ZbhJzcYf2xCB3OWCLOeAUcoB8myLx89PLVGLOdiHr~uoKhxLjXdFnxoWROtk4e22Txc-2psPsl0BmaiQxLWfM05E8I2fHeJOkjY-VHMjwS4wA31UbmvP3s3A~X0u9mP--vCDX6HeqBQJtlmR3VvT05aiHEGbqxfStc4gWc7Ib5bLwihAir9vtjgz24-AyStv1Hs6ZBxLp4Rh27d49gLzKNq7h7N2Sk6kqsaUtPwRxT0raXd0QVUaXAi7gubd6qqirjPFqrJfHxmu~EtvyRXGMnroO2Q__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "55550",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_01",
+      "path": "tools/bench_odo/external/hf_train_01.jpg",
+      "expected_odo": 50008,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "백색 소형 LCD 클러스터 전체샷 (ODO 50008 km)",
+      "sha256": "9b9e190f2dbb16cc4c10d1bc7918c3d18f243a1f53b725f56c9184f21a90e212",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=1)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/1/image/image.jpg?Expires=1797652639&Signature=oY54jSTdig9cvGOknyZy4zYD811i553VfODxZxExBEvDLO3neuQ548Es8Y8ZbG85btsEbzTuW4jXJuiPOUPXc4vbVRoDOglqN~gy3L-uQP060y5vmcvk~u5HqEICdw0WsYJNZNhFU6WgTNRjTYfNtm6t3UMXXWOuShCFaXgYkK2cbWofE7cGetfgxA9MqM0AKu8Jy861ZEuNd5DlZpUDGXGoOSSw4wUpiu-Qmt51RtUIRe3dQ85-s6c8-Dw2KP7s5zoay6aTHR0TzVSB9URaB1-d~FeEFZnqRJ2H1DNEMaDJ8fwUfcEjv2wW4yZa060~7MWxwTbd-skm1hCK~N~N0A__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "50008",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_05",
+      "path": "tools/bench_odo/external/hf_train_05.jpg",
+      "expected_odo": 45748,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "주황 2단 LCD (상단 트립 30.7 / 하단 45748)",
+      "sha256": "a9608f03fa183d04858d89420052c77d2d7667b772f1c4bb7ef3ea7ea7aeb045",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=5)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/5/image/image.jpg?Expires=1797652639&Signature=VahotNdB9pAU3slrReIN5PvtbP-MkG-asa-y2yMVGyv0CTTX638QbfadUXw9EWCufYd2MxPfF8wEPy-dEOKhDsagApY14e0cr5eHKQiwzMMiEvvP2xQl5d6K345ulJzwWX3QxIx2fpHuWxI248D-5JKrQRhIhJp-kwM5ROK2j14mz0XEzn2bMpZifHpmvuGazEcxTNAvhS9~uuOqPY2WesOfgreEdLilZH12QVX~OOIPu2elb4G-sMILtR~GWQv2z0TlOSoT~wtYTblUn6MTVVuSRJqfM~l-W7IdLVF-kl6cF3F2BS3kt-OSxPd66VzGfueURtvqS56iCSjP2wtvig__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "45748",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_06",
+      "path": "tools/bench_odo/external/hf_train_06.jpg",
+      "expected_odo": 60000,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "녹색 LCD 클로즈업 (ODO 60000, 상단 140 km/h)",
+      "sha256": "18387397d6ae41964639bfac3c734e653bf1c5a2dd3d8b514276e5485bd2fe19",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=6)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/6/image/image.jpg?Expires=1797652639&Signature=kwmPrE1BRXSLuGuwhntktvgBcUTI8CPYk0qHcgAd~Ceh7rEUqYwh4FiUPrN553yniuYUhAdV6HPRMV7KST-UskDtmPMUXsIXG6WnREBltVn38vwC~xp9JzFfIyL7T2-ZjiN~1c6uSFUV6gAYP3HqK13zs441NEOz5mo887tHlSc6v~ndrUvje43RyMCo~-~cPnE4bbr0Q6D4NX1KH15m930BfQjxQw~FcYpyFru5ZcIrSDIuTYhSoze6PjmO0Ev9mSyaWw0T3CVR6sIa1t7zMyp79H~K10893Yp8JmOjxj6lQODUU9L08EDgpofnTcMduWuRVYONVKFN3SqWz1IU4g__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "60000",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_07",
+      "path": "tools/bench_odo/external/hf_train_07.jpg",
+      "expected_odo": 40404,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "야간 주황 백라이트 LCD (ODO 40404 km)",
+      "sha256": "c552c191c39ac3f49a2eb78f8a5e0d77e9b1a5bda005e516413c075795186b19",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=7)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/7/image/image.jpg?Expires=1797652639&Signature=ZNG2W9KPEq07q4Lz3uqVORyNgvzpBv-0Vg1Af3YWiAO5U5gXVtJftBC6fvm8fumXUscZNF3HEy6zn7ntSQBziBsEly-e3GpotE87oTNrdwzhPYNmkCMF~GCQ5bBczLTLzvzNnwkiLTrtC~MaNJAfuP3Dq9tQNzCMnNlJX1VLrZhnufzSG3IFo9i4NRr3WHJXNRuz~yUmdZJkk7Ix56mA4IajT3xsvJDxIKqfbknoE8azJvoLzWXJdXMLwe~x-aR9OdG54NhlhMZSN9GvbiTk-pokFUq0pDo-LaRqNaK4SfsVu3Uhr464xvbOTjVGU0W6TVmfHzld46Yn1-6ph6t6AQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "40404",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_08",
+      "path": "tools/bench_odo/external/hf_train_08.jpg",
+      "expected_odo": 34120,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "청색 중앙 LCD (앞자리 0 포함 034120 km + 상단 잔여거리 0 km)",
+      "sha256": "ba881729a1f3fa09483e78efbd31c2341010b3d10dc227d32b15fba3d33ab3d2",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=8)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/8/image/image.jpg?Expires=1797652640&Signature=Eg5qH4u6OumnOOZeG9Zy9fygE7V8qjIhH3wnoGS93YyOvorY0fPnDB5KyjWE~YGCnzrY9J6KJI4e5D86op~VBRvVMljKcJjHCaZHmUzyM0-gQUO7dMrjyqWG7KEc1Rt8mLfZPhreGW~WvPbX46RzDczlO76Qo3czikkh3O2ywsWDQUMUPtFZQ3M2t-FyxLYONKgfhw0ZRp7Rnaa3cf2o4bbeeGpDdtBWkNoZLoUWWbD8YiaMAWuLuQjv2N7JepRX9ciHPcYbzSjJpPQfkcsp2OySzNjNuzw5DzFdJ5QSyLAe9zq83Q9-akn~hOuj8h1nsLTqLvwFU92sDrdVmgNrYQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "34120",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_09",
+      "path": "tools/bench_odo/external/hf_train_09.jpg",
+      "expected_odo": 332900,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "적색 7세그먼트 2단 표시 (상단 트립 45.6 / 좌측 km + 하단 332900)",
+      "sha256": "766a89bbeed9a2d16b4af32e55bb3851fba42ce93be53c2e9cedfef5698229aa",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=9)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/9/image/image.png?Expires=1797652640&Signature=I00N0d-xkKHtHIMjsyJrITjIO1ns0KeRCpwGc9rLGfxe7xdBHJSZzZLq8wfQQyPjETOx82iTMhlNVTZNbMDOHWffx4kYe6x9086ia9YDPYnMPR4YZ4Ufho6KadAO2CnejMci7i6kShO3k9ATg6p03AmKx47JQ1BkD8duUZLtQpBE29VRSYQEgCmw2pt33wsp0quF8m5qJmo0RBjNOp4kESgAt-OX~am6j3jTtXk2cOjOphtbAnupwrA7NTHEUtpb4wlClGe66n58lZo78xogBCke8-noQQuic~oT9vNiKWChRS7A9JaC~t~jogTqVn0PzCSkMwQ3h8LAzbrNaOe5dg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "332900",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_10",
+      "path": "tools/bench_odo/external/hf_train_10.jpg",
+      "expected_odo": 123456,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "7세그먼트 LCD 클로즈업 (ODO 123456)",
+      "sha256": "7a7e71110c34bed0dee4fe56dc1c1603db773e10d0d5901d46dbc22763aff136",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=10)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/10/image/image.jpg?Expires=1797652640&Signature=j054MbLVi0NkJyaedGPgEqD5yoSyJ2qp3b-Ppy2TvdWSHqXXxNCrVYPt95G84n-3VaEGtbg5kTJ5rJpFJd2xR-O93gdyfg3wSX1dcXujxopiVXQPwSTaAjuD23geyA9S2LhvYjDfTMW2m1ZQyDzT6gO~nk9kpZ7-A5hOVaIlElIf9fQHg9KFEPO5TLSyEZxJ7n2kmc8Fzwula1W7-XItSgWoRfIg0GlDddQOZxmtyHoDAr20xFKigT4rnhxc~-7~ql67aeEkp71bFRC0HW0zinT1lUbbtPC8lJbrYpLUlZJqHTBJaqzw-iRW10ans5o8gs-rMx2UDXTz~ZS7IBHSkA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "123456",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_12",
+      "path": "tools/bench_odo/external/hf_train_12.jpg",
+      "expected_odo": 92382,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "기울어진 모바일 촬영 청색 LCD (092382 km, 빛 반사)",
+      "sha256": "7196caee00ea0f2cd1631320ae09c0f4b935ccd2f3bce777c1c6fa658d428f7b",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=12)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/12/image/image.jpg?Expires=1797652640&Signature=lwye78ftjojKoqOpB~Gh3Nw0MlIpBARxIwbVSeA3UggH5WnCCEsnQ3MvSNnOSXxmcK2v1TMSj0MdF0wqTaOWn62M9aiSjPNwFkEf7E3JUYuEe70JknLLNRuSrk7SL4Lo6UQazU7QdTXZ7brVP5NAau3ExO~ucIwrREjPK~kUp1FKQGmqMWFRPW0KwtWT33ASwUWt-CzzX7hoMflwBLMknnyGS~GR9QS6nRAjpjY3~wumdupGJZddSfmC2wit80NHlcWCJXElpqvMickfZ7TqHWU36LREfneXknrLiItOG2RNx8ORNAGNZ9kNQm0RapFMOT6NbwZcHMJKQg0Whbczdw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "92382",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_13",
+      "path": "tools/bench_odo/external/hf_train_13.jpg",
+      "expected_odo": 10511,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "호박색 디지털 클러스터 (상단 ODO 10511 / 하단 시계 5:06)",
+      "sha256": "637833d763c520f102f1ce1b159c2f25abea64c41924f3097056a4f172635634",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=13)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/13/image/image.png?Expires=1797652640&Signature=QWe7j7KO79h7COyeUKl18AhHOjqpQHUASEba4EH4~KDiq4EDHcxQaMlyaF4~Je8c4PMRZuVtiNw50tWg1R3ZIJgO4RUM5Ty9YCcF~pghsRYyVgDuaQ0nzfqIEqshCPp0w1BDofqpdFi5jFUmcMb5iBXJsa5flfYDdU-OtG7wtRWe8AtJKcxL853~fUxWWkTg1glGDnNbASMeG3N9swdcc3afXkaPoV45fhxEVNwZtlTOKHVqWxa-cj4-Lqa-qItK04V7jjji4snhfc~cg8lJa-ZLd9WqfNh-Cm~6FZ5AY6g-8XHd24~G~lt0DTMqjkmpEDQXjZK2vzkgL3VZ5rIbRw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "10511",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_14",
+      "path": "tools/bench_odo/external/hf_train_14.jpg",
+      "expected_odo": 80952,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "먼지 낀 계기판 유리 너머 LCD (ODO 80952 / 외기온도 82°F)",
+      "sha256": "5f6dbb851ca81d239450fe352e88b5d9dd2869afc7cd6ddb36b26fbbdcad32fe",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=14)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/14/image/image.jpg?Expires=1797652640&Signature=wg3~SLUsVvh174ScLLwIl3yyVTioTqlatePz1xxGFKdA7LO9ySSIXojr7xXk2EKcktY6SuXoIvCb~XM7vjL29qnHolotQmR4QgX4FxepPkgVaAX835Sj497hPTNHRTB7AmJtec3ApgTLAH~ZS~IHYMmARCN3qDGJHGjOEbM9r6fkLLBFMSoWeyCepxZkrqOBIf1ylJQaYp3P0vBS9r5iXzMqQ1IfivmoQCPq-kSikPuD2Tva4WoXeKD4tjFK4IXuVEQ7nBurJtJJICtloWgTMsMPxwZ6-eW4tKDGZx52WCu5SdwmMhmmn43-i0UOA6ad3yOkls8R0Tn83IeYjn1OKw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "802952",
+        "verification": "원본 데이터셋 오기(802952) → 육안 판독 후 80952로 정정"
+      }
+    },
+    {
+      "id": "hf_train_15",
+      "path": "tools/bench_odo/external/hf_train_15.jpg",
+      "expected_odo": 19883,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "중앙 멀티 LCD 실사 (시계 8:53 / 기어 N / ODO 19883 km, 손 노출)",
+      "sha256": "2e0cf64bfa5df3d78a59720edfe869ca0642883c7a1240dec05fc582c9ad6f4b",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=15)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/15/image/image.jpg?Expires=1797652640&Signature=O1Bgdng4IWxjQrDtWr5rujPJH30WiEoBEapeAgf2wDJzj030YKTt1RrNJEDelzCtzIF2PXp-FmhqlLKwU-Ec-gnWQpsRNinQd8Duh5VHYS~9ltNSG1tdnf9CVy-5oRIMZ2uGX4h3fiOYHmezZUTBA1~24hWAH2hPE2K7yMp8YlGppRbYSfjtOSzz3U2WB7f9B-RIze83lv4t6FMCNBkz0Is~OB6AhwoTdo6tSSV1cSH80XnCr~8mW8IWJ2ZYn-wlKyEHpbjZQXDG7xNmefN38Ax3X6J8w5bJwYgJKIutY2N9TKuuq3Ob-n19d0nvSsJOwUkASVF2ntFViAV60Q04gg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "19883",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_19",
+      "path": "tools/bench_odo/external/hf_train_19.jpg",
+      "expected_odo": 205343,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "주황 중앙 소형 LCD 전체샷 (205343)",
+      "sha256": "3395c16864ae9182648927be3e3b9d64141b514aca011c6fcc3a254fbd5289f5",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=19)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/19/image/image.jpg?Expires=1797652640&Signature=WrJCyhT9-dKozoqf2NAQQi0SrcUpReYhh35zsLwNcVfF7ztpKWD9UkCPhkZn1iplWdERqEFdM0W92OUXuZBu7JHDLSkYdwd12-Sov9vLL1a99hlYUWK-8Ovqw7eiAHp0MS64eX-Bw2XI5WWiqVWD7SGTUB-Qk7wehcbaJz6O1CxQXPjbibFPdMczX~8vnPnl-eQJcavt0xcJMHeJGf5CZehYAqOGDCiP2N2XH1PbiZNB2DFaj6z5Tjpfq7Wz9efccMX1Du2NhA~n8w1xwjAtnnE~dzPc3Nw2rgUmEZq~1rxjg~xJGguUu7SznXrH0tJJh~SGyCi6m4A8rnYUe6EQDg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "205343",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_21",
+      "path": "tools/bench_odo/external/hf_train_21.jpg",
+      "expected_odo": 203,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "신차 저주행 컬러/모노 LCD (ODO 203)",
+      "sha256": "0b764c512e4179b3f7b6d3943082b597d413d223621b96b0c469262d3977ba32",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=21)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/21/image/image.jpg?Expires=1797652640&Signature=RhiPurtRPMjmXvUA20eJ8zZpFqwKEpBx7VtAgrMO3kQxLoKx40BoJxNsEuGU3G8Gf2GAVsV1dL2O-ysHzcGEmFkUzhAUA~E~GByiTlYqvvzGWKV0q5kXYx49HiLz5g64xN~qzdlSYyL7x9uEVHGlArOy0qKATaEgbD302ZNiVU4LD7Z07zhEN9AtHVul~r0lLgNtNWtiQ5vXr7-1BZCv0k8QyNN3-eK0mO8ud5fJ727XTtZfKMwd1XnQston6PWObSvNWHGL636qogdNptmk8kSX6fIQoCbAaZdAF-V2PwQnSjanTRk6GiyeNDqLqTo6-aLeC6FJjTKGZGKywItgfQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "203",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_24",
+      "path": "tools/bench_odo/external/hf_train_24.jpg",
+      "expected_odo": 149756,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "중앙 LCD 2단 표시 (상단 주유 아이콘 422 km / 하단 149756 km)",
+      "sha256": "cebaf4e8529907d568fbee2d62989787db1c7525f4f6c2fb68ecf8ea18cc3388",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=24)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/24/image/image.png?Expires=1797652641&Signature=TilIl0NVxgzVuSd6j~wTBov9Z2pUUdDQybej3dxrWdo8GiogMLDeX2c5YVw70tkPEqavSB4sv8jV2uvsSO5qlh5K997Rxm8dSgItRSy9mnGA4RGPbEivVv7fbDQlfPHuxuWsjHCfjyFpa4VP-PI126GSIsg-wtSg8ePIRyZEmYEupX~QPys3ecdsLy~DNPO1wudnnp1q7cUJ9SJqL1eTtQzycvy6~W9FcZw3QA3oPszYh5~xB0ZRG3S25nw6KsU1vNhb3MA4zDX-i~UCUzuRZ2LY1QzHAR-n111Awd02HAO0Ugr2CBUhBLdAr-KO7oTskQRQq6aqkg27DGugGo-1Hw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "149756",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_25",
+      "path": "tools/bench_odo/external/hf_train_25.jpg",
+      "expected_odo": 91308,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "청록 VFD 디지털 표시창 (091308)",
+      "sha256": "6a09273f396dfecac0d0c974b6a1a4168a12a49f1c2a638ca8be1f051c76fbec",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=25)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/25/image/image.jpg?Expires=1797652640&Signature=I4c1EHQ2r~uwuqFXJxtRokv53EM5AjRLBeodX~AcpMJEvEGr7y~DZoQ99egrUd4AFbWhR3zwJwcGPZj1kTx9S7fuEPG4T5TvIj4Qm-gSboBQu-bz5n0spYVy-YmTBNbImGc~Z7QiyJlagECp2enqvvXG9NGdaT8mxQRsHv4Au6SxuQYccYvIY4xgomVBL~aD3edApQYyuXFcbq87MMtz0HUDK2FGKUTtlPkFydSm8SuS7PKLMS3jq6el92563o1F7H5WdJRRzNTuT1hLwksBMMkkCNLDvhYXVkTsXgRvGv1X3aEeOqSX-MjvyIOOkoAQWeL3ypQyhxStBMTc6Y8mRw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "91308",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_27",
+      "path": "tools/bench_odo/external/hf_train_27.jpg",
+      "expected_odo": 12345,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "녹색 2단 7세그먼트 LCD (상단 67.8 / 하단 12345)",
+      "sha256": "6b1776562d20df9cb9fff5cc5e2c0f3c3e818cdbd4edc3349cf067da482f90b1",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=27)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/27/image/image.jpg?Expires=1797652640&Signature=OZcQidjM~~d--PRB9fSQfItMm5QJR40wg6rRiUx8~5HtBItsn~-pEo-LskIsJtwPGZr0ofFkZjQjvioG4FezsXG-ZKbow9QGjmYbHgSFfbVKupCMidqpdaSiCdQuRYxrtGg4Sv5q8AbTa7JqDzJ6QTZs2PESGyIFjgZY7LxqxDVWJfQNGrfS8~A5bS-2FeeyljXsAVQ6GMNFk8SsPHKVs3fwsQgUxMRtMdRkppq50-1SYoq6jv99ljmQnQF4U6-eIerqMS~BlRn~mYO7aucfOkfEGrr4a4~NNMdhsgrlgic--xvFGP0MzKIgfzeYLySPlTcnsjpKV4JbBLHdWM31GQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "12345",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_train_28",
+      "path": "tools/bench_odo/external/hf_train_28.jpg",
+      "expected_odo": 10088,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "황색 2단 소형 LCD (상단 P 11:38 / 하단 ODO 10088)",
+      "sha256": "363aa241c677395b8419af5dba128c9bf3632a9dd946904977a42ab155c75f99",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=28)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/28/image/image.jpg?Expires=1797652640&Signature=uWqZTJsdWOW6uChlm4IZmpEJVB132tATqSYyatXuMpBNCaI2y~JWZ0PkAqr6QQ-rYVYLYenYtoV8~zWK3BE0v4NTGVufRRPpwgyo6xZK-ZbIiseG-kKiZTEuDKFhBhEdDbMMRWS1rYKoWZWTqHwTTn0JFFHFIDIEx-vKo7If2~CBD1L~iTiNiBur-~jkYWCmStIlx0UcN7jY0bznxRoKai7t2w0rp4yLge4spvkhb3zNBgiZoBUUVSonoGaJGFd141PLB5~w5JyjRCbQvipnqy2ScwzNK8V35Xef4yIR4tV7uUIvRnrdDwrWxZdA2187jutgMPXQlJCOU9HzTB67Nw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "100088",
+        "verification": "원본 데이터셋 오기(100088) → 육안 판독 후 10088로 정정"
+      }
+    },
+    {
+      "id": "hf_train_29",
+      "path": "tools/bench_odo/external/hf_train_29.jpg",
+      "expected_odo": 63693,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "주황 소형 LCD (D ODO 63693)",
+      "sha256": "c67ba59cfc7a5fafaf6ecfda46ddfb2f3e194e04ce8dd3b27925dd12b4590ba2",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=train, row_idx=29)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/train/29/image/image.jpg?Expires=1797652640&Signature=nu2g8tL9~rZYFSkIbMwxItl~r52uR23jVLW0qTkoENdnlC98xEYa43VdjUjrjOb7h1-1J5~J8Te35Jz4MMeGjlnrkwJrXEpumd6eHhpwX2MeZpLjTm3iI36oSSjSf4uXfaLsdaO43Lruq4dvGtTWZex1w9U35Ge7xfcWKirerZNb9jcNPOmTD6Uhlkt8CjH2ZHa-XsCUVOJCeP-YqZCacT0u2Y197hS0C1BRTjfAEr6rwTocH7IoWgI~OQk5jlKEgtu8xk1siYVy2SPoSvJT2nJcFWXaVUTqQj8tanAlrG0JImeDYDRl4eTWqtzK~nZVZ0sDzwJp3rIydmSGSJ5Jhg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "53693",
+        "verification": "원본 데이터셋 오기(53693) → 육안 판독 후 63693으로 정정"
+      }
+    },
+    {
+      "id": "hf_validation_00",
+      "path": "tools/bench_odo/external/hf_validation_00.jpg",
+      "expected_odo": 7444,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "청색 가로형 LCD (007444 + 우측 TRIP A 2.2)",
+      "sha256": "6f87b8d577fa0fedcf7280a09037b67ce9cf481a3159562891442b02fb02e35d",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=validation, row_idx=0)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/validation/0/image/image.jpg?Expires=1797652641&Signature=ZxDx-iZGkiUVUUu41R2MYY553-DOwsMhjIEN0WLguYdf4SjJHJxOSd9x12RHaHSK57HzH8lCDRPtz8W-rC0ru27xpw8O27Oft81crS~qxmJTJFi9iYBdgcY0gTSrrwj4te0sZcf4iFL5s5TloA~LBilcTwrH7ZZAjfucfIxiuW3OL6l3~L3Qf-xbqOBoDit2cMvT3yB~trJAvNoYFraSUMp~~K28E5u4~8LIWQkJLNu7hwqdop9EM0LfDgibBiRrxNc4QiZRVuEgCMOVZ6qS~4xR87ZoS5pRHnnbmKoEWZU~qBzenQhfHEVUFQi4K3fIWRLF8uGajPXFT4k38TIEvA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "7444",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_validation_02",
+      "path": "tools/bench_odo/external/hf_validation_02.jpg",
+      "expected_odo": 215965,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "회색 백라이트 LCD (ODO 215965)",
+      "sha256": "c592879dd3705953624454d90e404ab4db4e22ddc4f1a9b86edf8233ff6a01f7",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=validation, row_idx=2)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/validation/2/image/image.png?Expires=1797652642&Signature=DsS4M99guYbqRoFGmrjM5bxH7~zf3cs5tJI4bQ65-PDTH1AmGpB2yXs~UTFrjvWkQdokxWasaoDTh94XAdYQPnMr2JRdmvNHZI~8u-Bk9NWLPvAmzzJvuQzdRoHo1U2wYflED3K0V-sxtSW1mY3PTIfwjI1RI~eOXtC9cbB2AhVKlY8jtLaVqUPTPnDsENkG2zdI6rzfeb7q3PTeHTcPbSAC9gQrtqR2OA3pK029gvMrWB68BfEJ9nrWy7aXrksmGzSPlHzsSj67yLoMTuRN-54gTjAcAvvRRxuZ5rvgE2ReHhbT5h4hneSb4p~tRXWaIp4oldGbcaAk1ATQicHvfA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "215965",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_validation_03",
+      "path": "tools/bench_odo/external/hf_validation_03.jpg",
+      "expected_odo": 76428,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "백색 2단 LCD (상단 94.4 / 하단 ODO 76428)",
+      "sha256": "5ee08297c2acd90c33035266803f3cc69f1ef26172b88348d35851ec78975995",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=validation, row_idx=3)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/validation/3/image/image.jpg?Expires=1797652641&Signature=pUgiK1zJgHwgcZ2FGLtaigvtzNJF21uhCl-ZADdBDSr1RqgmN0fkvOE~WLeKZY-QI6QhkazgdwldtJKAx0aKTpaAYedOTqdkl5AIYYe38GObjd1XDkdtXfQYVEzzYzg8hC8J-VUXn-qi-OyhjkqXybqD7pkd7UWaPlJZ9Fl5n1WOS6rha--z6Fk9QCYFonpnthu2v1jo8Faz9Favic-BBUoUCHYOQDiRPlF6Xa2bdEdH6E3hArQFM06F2tyzoW2UfP4v-S3t6NBkAyqMMauQ4mDkKHjW-zeG5F9sN4uMoNONUpagm4IKzXUv-EmvwFsPBkvEurUuP5O0znXuTmKpyg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "76428",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_validation_04",
+      "path": "tools/bench_odo/external/hf_validation_04.jpg",
+      "expected_odo": 235977,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "호박색 2단 도트 LCD (상단 791.1 / 하단 235977 + 하단 베젤 km)",
+      "sha256": "f6fb49e84c03decef2b2ca26d67ed68b0518b1a35b89a04fcea0c25b0651fd7e",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=validation, row_idx=4)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/validation/4/image/image.jpg?Expires=1797652641&Signature=H-jQXzpfKfmwaf~dwNVHxUZhuE4NNIIbaRU1iJGSlqmymFk3Nw087jxWxheU4uR7GZlWoKl7P8Rq0gEDCKmCU4z1REzrXwHNfnX5zVQqqEgnWv~8ZnOlz-a8S-gKrQiXYvr92JgI0oFBddt1y9zR9vkYkf8lyj53hv2ns4ltL6uqgvlkdEUqcF7QykiYkQLEB43P5LT5sRubbc~pVbnoPv7PhvPlbDjlMCQfAvn0LTopLhRkIhT0pSeC3-d7hFk4-XPdL7KQtXAzQL~v4M~lThg~AjT7JB3P04Q-0bVvvlbIjc58ZWMpG-BaqTOPsItH-YFOBDgvW4OSWC-tdXIYEw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "235977",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "hf_validation_07",
+      "path": "tools/bench_odo/external/hf_validation_07.jpg",
+      "expected_odo": 57612,
+      "source_group": "huggingface_hendry64_odometer",
+      "cluster_desc": "청록 VFD 디지털 표시창 (057612)",
+      "sha256": "90e553c5fad51f4a883074d58341757d58dd892b1ec3e3dccd04f5f69cd9b8e4",
+      "provenance": {
+        "source_name": "Hugging Face Datasets — hendry64/odometer",
+        "collection_method": "Hugging Face Datasets Server REST API 조회 후 디지털/LCD 계기판 선별 (split=validation, row_idx=7)",
+        "url": "https://huggingface.co/datasets/hendry64/odometer",
+        "image_source_url": "https://datasets-server.huggingface.co/cached-assets/hendry64/odometer/--/9f7c86b811dcc04ea6c72e340450543fbccf0357/--/default/validation/7/image/image.png?Expires=1797652643&Signature=chWp18zjt~L-LRbc9q44MFJbhbtSoOd-e0lW5bg3NpBCFvbhDTZXwCnzoemAWTOLEZXFFsxKekzmkm5LEWcC6l6q1xAYV1HCtAdp1qI7HrcZg6WzBnZfK-IduH9iQJoKj6LOcZFLJVyeTVZjrzOqpKWA12fX67-EaQAvyVH9NTTrqu-sYTyrC9KYQuIwrIwnbs1Mk6YULh3~y9NJ9UxLkJKWOYQQk3xG3WHloMXyqZCpgkwgLzU1fG6XAE50wGR7U6rZWzV2W2GUkxgLLBuCptDEnRLLJqnPTcMGg3FtujnqSgE5s47I3~NxfUdBMz3wbnaHahl0~xxfOQs55Mu3UQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+        "license": "Hugging Face Public Dataset (hendry64/odometer)",
+        "collected_at": "2026-12-19",
+        "raw_dataset_label": "57612",
+        "verification": "원본 라벨과 확대 이미지 육안 교차검증 일치"
+      }
+    },
+    {
+      "id": "wm_00",
+      "path": "tools/bench_odo/external/wm_00.jpg",
+      "expected_odo": 55055,
+      "source_group": "wikimedia_commons",
+      "cluster_desc": "주황 도트 매트릭스 2단 LCD (천단위 공백 55 055 Km / 하단 99.8 Km)",
+      "sha256": "d494f78dbf56e4aaf5aeef307dae3ebd376e64ed7453befc7ac6320df985656d",
+      "provenance": {
+        "source_name": "Wikimedia Commons — File:2007 03 03 Otthon 005 (51102712537).jpg",
+        "collection_method": "Wikimedia Commons MediaWiki API (Category:Odometers 및 현대·기아·유럽차 계기판 검색 후 디지털/LCD 클러스터 육안 선별)",
+        "url": "https://commons.wikimedia.org/wiki/File:2007_03_03_Otthon_005_(51102712537).jpg",
+        "image_source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/2007_03_03_Otthon_005_%2851102712537%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "author": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/22822922@N00\">János Korom Dr.  &gt;17 Millio",
+        "license": "CC BY-SA 2.0",
+        "collected_at": "2026-12-19",
+        "verification": "확대 크롭 육안 판독으로 주행거리(km) 확정"
+      }
+    },
+    {
+      "id": "wm_08",
+      "path": "tools/bench_odo/external/wm_08.jpg",
+      "expected_odo": 34763,
+      "source_group": "wikimedia_commons",
+      "cluster_desc": "무배경 2단 7세그먼트 LCD (상단 185.6 / 하단 34763)",
+      "sha256": "6c5c72de90ae23a039ee3d05d7969539f3a29a8c36b19ee7efd21b25d315a3b1",
+      "provenance": {
+        "source_name": "Wikimedia Commons — File:CIMG0189 (469845701).jpg",
+        "collection_method": "Wikimedia Commons MediaWiki API (Category:Odometers 및 현대·기아·유럽차 계기판 검색 후 디지털/LCD 클러스터 육안 선별)",
+        "url": "https://commons.wikimedia.org/wiki/File:CIMG0189_(469845701).jpg",
+        "image_source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/CIMG0189_%28469845701%29.jpg/1920px-CIMG0189_%28469845701%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/92455828@N00\">William J Sisti</a> from Morri",
+        "license": "CC BY-SA 2.0",
+        "collected_at": "2026-12-19",
+        "verification": "확대 크롭 육안 판독으로 주행거리(km) 확정"
+      }
+    },
+    {
+      "id": "wm_09",
+      "path": "tools/bench_odo/external/wm_09.jpg",
+      "expected_odo": 222222,
+      "source_group": "wikimedia_commons",
+      "cluster_desc": "Peugeot 407 적색 중앙 디스플레이 (222222 km / ---km/h)",
+      "sha256": "3f08c4123f822ff4f0bb96a4e56dc6debec589cf0d85be6dad084b4e473b5faa",
+      "provenance": {
+        "source_name": "Wikimedia Commons — File:Compteur kilométrique odomètre à 222 222 km (Peugeot 407, France).jpg",
+        "collection_method": "Wikimedia Commons MediaWiki API (Category:Odometers 및 현대·기아·유럽차 계기판 검색 후 디지털/LCD 클러스터 육안 선별)",
+        "url": "https://commons.wikimedia.org/wiki/File:Compteur_kilom%C3%A9trique_odom%C3%A8tre_%C3%A0_222_222_km_(Peugeot_407,_France).jpg",
+        "image_source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Compteur_kilom%C3%A9trique_odom%C3%A8tre_%C3%A0_222_222_km_%28Peugeot_407%2C_France%29.jpg/1920px-Compteur_kilom%C3%A9trique_odom%C3%A8tre_%C3%A0_222_222_km_%28Peugeot_407%2C_France%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "<a href=\"//commons.wikimedia.org/wiki/User:Sebleouf\" title=\"User:Sebleouf\">Sebleouf</a>",
+        "license": "CC BY-SA 4.0",
+        "collected_at": "2026-12-19",
+        "verification": "확대 크롭 육안 판독으로 주행거리(km) 확정"
+      }
+    },
+    {
+      "id": "wm_18",
+      "path": "tools/bench_odo/external/wm_18.jpg",
+      "expected_odo": 333333,
+      "source_group": "wikimedia_commons",
+      "cluster_desc": "Citroën Sagem 녹색 2단 LCD (상단 0.0 b / 하단 333333)",
+      "sha256": "438b65135525934c5cc5b00f493405128dc036831aba94741c089c16a24e0b9c",
+      "provenance": {
+        "source_name": "Wikimedia Commons — File:Electronic odometer.jpg",
+        "collection_method": "Wikimedia Commons MediaWiki API (Category:Odometers 및 현대·기아·유럽차 계기판 검색 후 디지털/LCD 클러스터 육안 선별)",
+        "url": "https://commons.wikimedia.org/wiki/File:Electronic_odometer.jpg",
+        "image_source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Electronic_odometer.jpg/1920px-Electronic_odometer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "<a href=\"//commons.wikimedia.org/wiki/User:Zunter\" title=\"User:Zunter\">Santeri Viinamäki</a>",
+        "license": "CC BY-SA 4.0",
+        "collected_at": "2026-12-19",
+        "verification": "확대 크롭 육안 판독으로 주행거리(km) 확정"
+      }
+    },
+    {
+      "id": "wm_19",
+      "path": "tools/bench_odo/external/wm_19.jpg",
+      "expected_odo": 61134,
+      "source_group": "wikimedia_commons",
+      "cluster_desc": "BMW E46 적색 도트 LCD (061134 km / 트립 104.8 / 시계 18:43)",
+      "sha256": "f8b8b8c7d630218f4923966967a9dd63dd908b86f61943032db32d6212812d51",
+      "provenance": {
+        "source_name": "Wikimedia Commons — File:BMW 320i E46 instrument cluster during fuel cut-off (aka).jpg",
+        "collection_method": "Wikimedia Commons MediaWiki API (Category:Odometers 및 현대·기아·유럽차 계기판 검색 후 디지털/LCD 클러스터 육안 선별)",
+        "url": "https://commons.wikimedia.org/wiki/File:BMW_320i_E46_instrument_cluster_during_fuel_cut-off_(aka).jpg",
+        "image_source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/BMW_320i_E46_instrument_cluster_during_fuel_cut-off_%28aka%29.jpg/1920px-BMW_320i_E46_instrument_cluster_during_fuel_cut-off_%28aka%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "<p>André Karwath aka <a href=\"//commons.wikimedia.org/wiki/User:Aka\" title=\"User:Aka\">Aka</a>\n</p>",
+        "license": "CC BY-SA 2.5",
+        "collected_at": "2026-12-19",
+        "verification": "확대 크롭 육안 판독으로 주행거리(km) 확정"
+      }
+    },
+    {
+      "id": "wm_24",
+      "path": "tools/bench_odo/external/wm_24.jpg",
+      "expected_odo": 266968,
+      "source_group": "wikimedia_commons",
+      "cluster_desc": "기아 오피러스(Kia Opirus) 2단 LCD (상단 TRIP A 208.2 km / 하단 ODO 266968)",
+      "sha256": "2ff6dc449fdc678ccdbcf6ac205777c55bcba5bcc3f9d9604052f2f192d37843",
+      "provenance": {
+        "source_name": "Wikimedia Commons — File:Kia Opirus Instrument Cluster.JPG",
+        "collection_method": "Wikimedia Commons MediaWiki API (Category:Odometers 및 현대·기아·유럽차 계기판 검색 후 디지털/LCD 클러스터 육안 선별)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kia_Opirus_Instrument_Cluster.JPG",
+        "image_source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Kia_Opirus_Instrument_Cluster.JPG/1920px-Kia_Opirus_Instrument_Cluster.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "<a href=\"//commons.wikimedia.org/wiki/User:Jhcbs1019\" title=\"User:Jhcbs1019\">Jhcbs1019</a>",
+        "license": "CC BY-SA 4.0",
+        "collected_at": "2026-12-19",
+        "verification": "확대 크롭 육안 판독으로 주행거리(km) 확정"
+      }
+    },
+    {
+      "id": "rot_01",
+      "path": "tools/bench_odo/stress_rot/rot90cw_1_1.jpg",
+      "expected_odo": 30357,
+      "source_group": "stress_rotation_no_exif",
+      "cluster_desc": "1-1 EXIF 제거 후 시계방향 90° 픽셀 회전",
+      "sha256": "8fe9a45ea987b1164c913d8b627148310bcb4addb1aed93ad0812631689f768d",
+      "provenance": {
+        "source_name": "공식 개발셋 기반 무(無)-EXIF 물리 회전 스트레스 테스트셋",
+        "collection_method": "공식 이미지 6종을 EXIF 방향 태그 없이 OpenCV cv2.rotate(90°/180°/270°)로 변환 저장 (카카오톡 재전송·캡처·회전잠금 시나리오 재현)",
+        "url": null,
+        "license": "해커톤 개발·시연 전용",
+        "collected_at": "2026-12-19",
+        "verification": "원본 이미지 정답 라벨 상속"
+      }
+    },
+    {
+      "id": "rot_02",
+      "path": "tools/bench_odo/stress_rot/rot90ccw_2_1.jpg",
+      "expected_odo": 4640,
+      "source_group": "stress_rotation_no_exif",
+      "cluster_desc": "2-1 EXIF 제거 후 반시계방향 90° 픽셀 회전",
+      "sha256": "6d3e27e2643be3a07f246f8fba9b5e262cf2d70ed9593b50465507509e913ddb",
+      "provenance": {
+        "source_name": "공식 개발셋 기반 무(無)-EXIF 물리 회전 스트레스 테스트셋",
+        "collection_method": "공식 이미지 6종을 EXIF 방향 태그 없이 OpenCV cv2.rotate(90°/180°/270°)로 변환 저장 (카카오톡 재전송·캡처·회전잠금 시나리오 재현)",
+        "url": null,
+        "license": "해커톤 개발·시연 전용",
+        "collected_at": "2026-12-19",
+        "verification": "원본 이미지 정답 라벨 상속"
+      }
+    },
+    {
+      "id": "rot_07",
+      "path": "tools/bench_odo/stress_rot/rot90cw_7_1.jpg",
+      "expected_odo": 147963,
+      "source_group": "stress_rotation_no_exif",
+      "cluster_desc": "7-1 EXIF 제거 후 시계방향 90° 픽셀 회전",
+      "sha256": "7fba80936ef53d927c215faa46af60d19d848b0a4efc5fa1ed56c2fdfea2d9d6",
+      "provenance": {
+        "source_name": "공식 개발셋 기반 무(無)-EXIF 물리 회전 스트레스 테스트셋",
+        "collection_method": "공식 이미지 6종을 EXIF 방향 태그 없이 OpenCV cv2.rotate(90°/180°/270°)로 변환 저장 (카카오톡 재전송·캡처·회전잠금 시나리오 재현)",
+        "url": null,
+        "license": "해커톤 개발·시연 전용",
+        "collected_at": "2026-12-19",
+        "verification": "원본 이미지 정답 라벨 상속"
+      }
+    },
+    {
+      "id": "rot_09",
+      "path": "tools/bench_odo/stress_rot/rot90ccw_9_1.jpg",
+      "expected_odo": 57472,
+      "source_group": "stress_rotation_no_exif",
+      "cluster_desc": "9-1 EXIF 제거 후 반시계방향 90° 픽셀 회전",
+      "sha256": "d190de51c4f1241fbe5bc0909d987fe96f98856f65c2333bb07256ab9431a041",
+      "provenance": {
+        "source_name": "공식 개발셋 기반 무(無)-EXIF 물리 회전 스트레스 테스트셋",
+        "collection_method": "공식 이미지 6종을 EXIF 방향 태그 없이 OpenCV cv2.rotate(90°/180°/270°)로 변환 저장 (카카오톡 재전송·캡처·회전잠금 시나리오 재현)",
+        "url": null,
+        "license": "해커톤 개발·시연 전용",
+        "collected_at": "2026-12-19",
+        "verification": "원본 이미지 정답 라벨 상속"
+      }
+    },
+    {
+      "id": "rot_12",
+      "path": "tools/bench_odo/stress_rot/rot90cw_12_1.jpg",
+      "expected_odo": 136028,
+      "source_group": "stress_rotation_no_exif",
+      "cluster_desc": "12-1 EXIF 제거 후 시계방향 90° 픽셀 회전",
+      "sha256": "3c78cb0c495fb357df087c4920a7013accaedcab9a134308574e0bbaf9ae9406",
+      "provenance": {
+        "source_name": "공식 개발셋 기반 무(無)-EXIF 물리 회전 스트레스 테스트셋",
+        "collection_method": "공식 이미지 6종을 EXIF 방향 태그 없이 OpenCV cv2.rotate(90°/180°/270°)로 변환 저장 (카카오톡 재전송·캡처·회전잠금 시나리오 재현)",
+        "url": null,
+        "license": "해커톤 개발·시연 전용",
+        "collected_at": "2026-12-19",
+        "verification": "원본 이미지 정답 라벨 상속"
+      }
+    },
+    {
+      "id": "rot_15",
+      "path": "tools/bench_odo/stress_rot/rot180_15_1.jpg",
+      "expected_odo": 78019,
+      "source_group": "stress_rotation_no_exif",
+      "cluster_desc": "15-1 EXIF 제거 후 180° 상하반전 픽셀 회전",
+      "sha256": "d02721a0c84ce53b5af18c9af3328ef55fcefb69ed386c68161d7f77c03755d4",
+      "provenance": {
+        "source_name": "공식 개발셋 기반 무(無)-EXIF 물리 회전 스트레스 테스트셋",
+        "collection_method": "공식 이미지 6종을 EXIF 방향 태그 없이 OpenCV cv2.rotate(90°/180°/270°)로 변환 저장 (카카오톡 재전송·캡처·회전잠금 시나리오 재현)",
+        "url": null,
+        "license": "해커톤 개발·시연 전용",
+        "collected_at": "2026-12-19",
+        "verification": "원본 이미지 정답 라벨 상속"
+      }
+    }
+  ]
+}
