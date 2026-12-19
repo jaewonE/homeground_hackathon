@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
+import { HQ_NAME } from '@/data/master'
 import { ArrowLeft } from 'lucide-react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api'
@@ -91,7 +92,28 @@ function Body({ trip }: { trip: Trip }) {
       })
       await refresh()
       toast.success('운행을 종료했습니다')
-      navigate({ to: '/m/history' })
+      const place = destination.trim()
+      const back =
+        place &&
+        place !== HQ_NAME &&
+        (await confirmAsk({
+          title: '본사로 복귀하시나요?',
+          body: `${place}에서 ${HQ_NAME}까지, 같은 차량으로 복귀 운행을 이어서 기록합니다.`,
+          action: '복귀 운행 시작',
+          cancel: '아니요',
+        }))
+      if (back)
+        navigate({
+          to: '/m',
+          search: {
+            vehicleId: trip.vehicleId,
+            origin: place,
+            destination: HQ_NAME,
+            tripType: trip.tripType,
+            project: trip.project,
+          },
+        })
+      else navigate({ to: '/m/history' })
     } catch (e) {
       toast.error(errMsg(e))
     } finally {

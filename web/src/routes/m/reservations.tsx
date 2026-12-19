@@ -3,13 +3,14 @@ import { createFileRoute } from '@tanstack/react-router'
 import { EMPLOYEES } from '@/data/master'
 import { toast } from 'sonner'
 import { api } from '@/lib/api'
-import { dt, errMsg } from '@/lib/format'
+import { dt, errMsg, spanText } from '@/lib/format'
 import { useRefresh, useReservations, useVehicles } from '@/lib/hooks'
 import { useSession } from '@/lib/session'
 import { overlaps } from '@/lib/validators'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { confirmAsk } from '@/components/confirm'
+import { SpanHint } from '@/components/form'
 import { MField, MInput, MSection, MTitle } from '@/components/mobile'
 
 export const Route = createFileRoute('/m/reservations')({
@@ -92,6 +93,7 @@ function Reservations() {
             onChange={(e) => setStartAt(e.target.value)}
           />
         </MField>
+        <SpanHint startAt={startAt} endAt={endAt} />
         <MField label='종료'>
           <MInput
             type='datetime-local'
@@ -160,7 +162,8 @@ function Reservations() {
                     {plate(r.vehicleId)}
                   </div>
                   <div className='tabular text-[14px] text-muted-foreground'>
-                    {dt(r.startAt)} → {dt(r.endAt).slice(5)}
+                    {dt(r.startAt)} → {dt(r.endAt).slice(5)} ·{' '}
+                    {spanText(r.startAt, r.endAt) ?? '-'}
                   </div>
                   {r.purpose && (
                     <div className='truncate text-[14px]'>{r.purpose}</div>

@@ -2,7 +2,9 @@ import time
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
+from .data_api import PHOTO_DIR, router as data_router
 from .kakao_routes import router as routes_router
 from .ocr import group_lines, read_boxes, engine
 from .parser import parse
@@ -10,6 +12,8 @@ from .parser import parse
 app = FastAPI(title="Receipt OCR (local)")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 app.include_router(routes_router)
+app.include_router(data_router)
+app.mount("/api/photos", StaticFiles(directory=PHOTO_DIR), name="photos")
 
 MAX_BYTES = 15 * 1024 * 1024
 

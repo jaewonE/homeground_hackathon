@@ -28,7 +28,7 @@ npm run dev         # http://localhost:5173 (/api 는 8000 포트로 프록시)
 카카오 개발자 콘솔에서 앱의 카카오맵·카카오모빌리티(길찾기) 사용을 켜야 합니다. 키가 없으면 해당 기능만 "키가 설정되지 않았습니다"로 안내되고 나머지는 정상 동작합니다.
 서버 가상환경을 옮겼다면 `rm -rf .venv` 후 위 명령으로 다시 만드세요(경로가 박혀 있어 `pip`·`uvicorn`이 깨집니다). `run.sh`는 `python -m uvicorn`으로 실행합니다.
 
-OCR 서버 포트를 바꾸려면 `OCR_PORT=8001 npm run dev`. 서버 없이도 화면은 동작하지만 사진 분석만 "연결할 수 없음"으로 실패합니다.
+OCR 서버 포트를 바꾸려면 `OCR_PORT=8001 npm run dev`. 데이터도 이 서버에 저장되므로 웹을 쓰려면 서버가 먼저 떠 있어야 합니다(서버 없이 쓰는 방법은 아래 "데이터 저장").
 
 빌드·검사: `npm run build` (타입 검사 + 번들), `npm run lint`.
 
@@ -77,7 +77,7 @@ server/app/         FastAPI + RapidOCR
   odo.py            ODO 후보 추출·점수화·보정 재인식
 web/src/
   routes/           화면(TanStack Router, 파일 기반). employee/ admin/ m/
-  lib/api.ts        데이터 접근 계층. 지금은 시드 + localStorage
+  lib/api.ts        데이터 접근 계층. 서버 API 호출 (lib/api-local.ts 는 서버 없이 쓰는 localStorage 모드)
   lib/validators.ts 이상 기록 검증, 정비 상태, 예약 충돌
   lib/excel.ts      엑셀 양식 채우기
   lib/ocr.ts        /api/odo 호출, 사진 해시·썸네일, 사진 → 판독값
@@ -90,11 +90,12 @@ docs/mobile-design.md  모바일 디자인 기준(색·글자·간격·화면·�
 기술: Vite, React 19, TypeScript, Tailwind v4, shadcn/Radix UI, TanStack Router·Query, zustand, exceljs, recharts.
 디자인은 `enscape_design_guide.md` 기준입니다(주색 `#003B90`, 글래스 패널, Pretendard). 준수 여부와 알려진 차이는 [docs/design-audit.md](docs/design-audit.md).
 
-## 데이터 저장 (현재 한계)
+## 데이터 저장
 
-백엔드 저장소가 없어서 데이터는 **브라우저 localStorage**(`bus-session2-v1`)에 저장됩니다. 브라우저가 다르면 데이터도 다릅니다.
-초기화는 개발자 도구에서 `localStorage.removeItem('bus-session2-v1')` 후 새로고침.
-`web/src/lib/api.ts`의 함수 시그니처를 유지한 채 `fetch('/api/...')`로 바꾸면 화면 코드는 그대로 쓸 수 있습니다. 필요한 API는 [docs/api.md](docs/api.md) 참고.
+데이터는 서버(`server/app/data_api.py`, SQLite)에 저장되어 웹과 모바일이 같은 데이터를 봅니다. 저장 위치는 `server/data/`(`BUS_DATA_DIR`로 변경, 저장소에는 올리지 않음)입니다.
+서버가 비어 있으면 첫 접속 때 웹이 시연용 초기 데이터를 넣습니다. 비우려면 `POST /api/reset` 후 새로고침.
+서버 없이 시연하려면 `VITE_API_MODE=local npm run dev` (브라우저 localStorage `bus-session2-v1` 사용, 기기 간 공유 안 됨).
+API 목록은 [docs/api.md](docs/api.md), AWS 배포는 [docs/deploy-aws.md](docs/deploy-aws.md) 참고.
 
 ## 모바일
 

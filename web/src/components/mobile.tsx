@@ -333,3 +333,34 @@ export function OdoCapture({
     </div>
   )
 }
+
+/** 입력 칸 아래 추천 목록: 글자가 들어 있는 최근 값만 보여 주고, 누르면 채운다 */
+export function Suggest({
+  items,
+  value,
+  onPick,
+}: {
+  items: string[]
+  value: string
+  onPick: (v: string) => void
+}) {
+  const q = value.trim().toLowerCase()
+  const shown = items
+    .filter((i) => i !== value.trim() && (!q || i.toLowerCase().includes(q)))
+    .slice(0, 4)
+  if (!shown.length) return null
+  return (
+    <div className='flex flex-wrap gap-2' aria-label='최근 사용'>
+      {shown.map((i) => (
+        <button
+          key={i}
+          type='button'
+          onClick={() => onPick(i)}
+          className='h-10 max-w-full truncate rounded-xl border border-border bg-white/60 px-3 text-[14px] font-medium text-title transition-colors duration-150 active:bg-secondary'
+        >
+          {i}
+        </button>
+      ))}
+    </div>
+  )
+}

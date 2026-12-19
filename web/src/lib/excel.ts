@@ -96,6 +96,22 @@ export async function buildPersonal(
     .sort((a, b) => a.startAt.localeCompare(b.startAt))
   const rows = usable.slice(0, LAST_P - FIRST_P + 1)
 
+  // 양식의 '목록' 시트 값(예: '외    근'처럼 공백이 들어 있음)에 맞춰 쓴다
+  const listSheet = wb.getWorksheet('목록')
+  const listOf = (col: number, from: number, to: number) => {
+    const out: string[] = []
+    for (let i = from; i <= to; i++) {
+      const v = listSheet?.getCell(i, col).value
+      if (typeof v === 'string' && v) out.push(v)
+    }
+    return out
+  }
+  const accounts = listOf(1, 2, 8)
+  const tripTypes = listOf(3, 2, 5)
+  const vendors = listOf(5, 2, 38)
+  const canon = (v: string, list: string[]) =>
+    list.find((x) => x.replace(/\s+/g, '') === v.replace(/\s+/g, '')) ?? v
+
   let sI = 0,
     sJ = 0,
     sK = 0,
@@ -125,9 +141,9 @@ export async function buildPersonal(
       formula: `IF(A${r}="","",TEXT(A${r},"aaaa"))`,
       result: weekday(t.startAt),
     }
-    ws.getCell(`C${r}`).value = t.account || null
-    ws.getCell(`D${r}`).value = t.tripType || null
-    ws.getCell(`E${r}`).value = t.vendor || null
+    ws.getCell(`C${r}`).value = t.account ? canon(t.account, accounts) : null
+    ws.getCell(`D${r}`).value = t.tripType ? canon(t.tripType, tripTypes) : null
+    ws.getCell(`E${r}`).value = t.vendor ? canon(t.vendor, vendors) : null
     ws.getCell(`F${r}`).value = t.origin || null
     ws.getCell(`G${r}`).value = t.via || null
     ws.getCell(`H${r}`).value = t.destination || null
@@ -149,6 +165,18 @@ export async function buildPersonal(
     sN += holiday
     sO += other
     sP += total
+  }
+  // 양식의 목록 선택(드롭다운)은 ExcelJS가 읽고 쓰면서 사라지므로 같은 범위에 다시 건다
+  for (let r = 10; r <= LAST_P; r++) {
+    const list = (f: string) => ({
+      type: 'list' as const,
+      allowBlank: true,
+      showErrorMessage: true,
+      formulae: [f],
+    })
+    ws.getCell(`C${r}`).dataValidation = list('목록!$A$2:$A$8')
+    ws.getCell(`D${r}`).dataValidation = list('목록!$C$2:$C$5')
+    ws.getCell(`E${r}`).dataValidation = list('목록!$E$2:$E$38')
   }
   // 합계 행(7행): 양식은 8~120행을 더한다
   const sums: [string, number][] = [

@@ -175,6 +175,39 @@ export function currentOdo(vehicleId: string, trips: Trip[]): number {
   return m
 }
 
+/** 차량의 마지막 도착지와 도착 시각(종료된 운행 중 가장 늦은 것). 없으면 null */
+export function lastLocation(
+  vehicleId: string,
+  trips: Trip[]
+): { place: string; at: string } | null {
+  let best: Trip | null = null
+  for (const t of trips) {
+    if (t.vehicleId !== vehicleId || !t.endAt || !t.destination) continue
+    if (!best || t.endAt > best.endAt!) best = t
+  }
+  return best ? { place: best.destination, at: best.endAt! } : null
+}
+
+/** 내가 최근에 쓴 값(최신 순, 중복 제거). pick으로 trip에서 값을 고른다 */
+export function recentValues(
+  trips: Trip[],
+  employee: string,
+  pick: (t: Trip) => string[],
+  limit = 20
+): string[] {
+  const out: string[] = []
+  const mine = trips
+    .filter((t) => t.employee === employee)
+    .sort((a, b) => b.startAt.localeCompare(a.startAt))
+  for (const t of mine)
+    for (const raw of pick(t)) {
+      const v = raw.trim()
+      if (v && !out.includes(v)) out.push(v)
+      if (out.length >= limit) return out
+    }
+  return out
+}
+
 /** 날짜(YYYY-MM-DD) 시점의 누적거리: 그 날짜 이하에 시작한 운행 중 가장 큰 값 */
 export function odoAt(vehicleId: string, date: string, trips: Trip[]): number {
   let m = 0

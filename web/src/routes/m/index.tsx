@@ -4,13 +4,13 @@ import { EMPLOYEES, PROJECTS, TRIP_TYPES } from '@/data/master'
 import { ChevronRight, Plus } from 'lucide-react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api'
-import { dt, errMsg, nowLocal } from '@/lib/format'
+import { agoText, dt, errMsg, nowLocal } from '@/lib/format'
 import { useRefresh, useTrips, useVehicles } from '@/lib/hooks'
 import { emptyReading } from '@/lib/ocr'
 import { estimateRoute, fmtKm, fmtMin, type RouteEstimate } from '@/lib/routes'
 import { useSession } from '@/lib/session'
 import type { OdoReading, Trip, VehicleKind } from '@/lib/types'
-import { currentOdo } from '@/lib/validators'
+import { currentOdo, lastLocation, recentValues } from '@/lib/validators'
 import { Button } from '@/components/ui/button'
 import { Banner } from '@/components/issue-list'
 import {
@@ -20,11 +20,31 @@ import {
   MSelect,
   MTitle,
   OdoCapture,
+  Suggest,
   Segment,
   TripSteps,
 } from '@/components/mobile'
 
-export const Route = createFileRoute('/m/')({ component: MobileHome })
+/** 복귀 운행처럼 값이 미리 채워진 출발 화면을 열 때 쓰는 주소 값 */
+interface Prefill {
+  vehicleId?: string
+  origin?: string
+  destination?: string
+  tripType?: string
+  project?: string
+}
+const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined)
+
+export const Route = createFileRoute('/m/')({
+  component: MobileHome,
+  validateSearch: (s: Record<string, unknown>): Prefill => ({
+    vehicleId: str(s.vehicleId),
+    origin: str(s.origin),
+    destination: str(s.destination),
+    tripType: str(s.tripType),
+    project: str(s.project),
+  }),
+})
 
 const noFuel = { liters: null, amount: null, card: null }
 const noExtra = { tollFee: 0, parking: 0, daily: 0, holiday: 0, other: 0 }
@@ -80,13 +100,17 @@ function StartForm() {
   const refresh = useRefresh()
   const navigate = useNavigate()
 
-  const [kind, setKind] = useState<VehicleKind>('corporate')
-  const [vehicleId, setVehicleId] = useState('')
+  const pre = Route.useSearch()
+  const [kindSel, setKind] = useState<VehicleKind | null>(null)
+  const [vehicleId, setVehicleId] = useState(pre.vehicleId ?? '')
+  // 복귀 운행처럼 차량이 미리 정해져 있으면 그 차량의 종류를 따른다
+  const kind: VehicleKind =
+    kindSel ?? vehicles.find((v) => v.id === vehicleId)?.kind ?? 'corporate'
   const [start, setStart] = useState<OdoReading>(emptyReading())
-  const [origin, setOrigin] = useState('')
-  const [destination, setDestination] = useState('')
-  const [tripType, setTripType] = useState(TRIP_TYPES[0])
-  const [project, setProject] = useState('')
+  const [origin, setOrigin] = useState(pre.origin ?? '')
+  const [destination, setDestination] = useState(pre.destination ?? '')
+  const [tripType, setTripType] = useState(pre.tripType ?? TRIP_TYPES[0])
+  const [project, setProject] = useState(pre.project ?? '')
   const [plate, setPlate] = useState('')
   const [model, setModel] = useState('')
   const [saving, setSaving] = useState(false)
@@ -100,6 +124,25 @@ function StartForm() {
   const inUse = (id: string) =>
     trips.find((t) => t.vehicleId === id && !t.endAt)
   const cur = vehicleId ? currentOdo(vehicleId, trips) : 0
+  const placeSet = useMemo(
+    () => recentValues(trips, name, (t) => [t.destination, t.origin]),
+    [trips, name]
+  )
+  const originSet = useMemo(() => {
+    const here = vehicleId ? lastLocation(vehicleId, trips)?.place : undefined
+    return here ? [here, ...placeSet.filter((p) => p !== here)] : placeSet
+  }, [vehicleId, trips, placeSet])
+  const destSet = useMemo(
+    () => recentValues(trips, name, (t) => [t.destination]),
+    [trips, name]
+  )
+  const projectSet = useMemo(
+    () =>
+      recentValues(trips, name, (t) => [t.project]).filter(
+        (p) => PROJECTS.includes(p) && p !== '(해당 없음)'
+      ),
+    [trips, name]
+  )
   const gap = useMemo(() => {
     const v = start.finalValue
     if (v == null || !cur) return null
@@ -224,25 +267,35 @@ function StartForm() {
           {list.map((v) => {
             const busy = inUse(v.id)
             const on = vehicleId === v.id
+            const loc = lastLocation(v.id, trips)
             return (
               <button
                 key={v.id}
                 type='button'
                 disabled={!!busy}
                 onClick={() => setVehicleId(v.id)}
-                className={`flex h-[52px] items-center justify-between rounded-xl border px-4 text-left transition-colors duration-150 disabled:opacity-55 ${
+                className={`flex min-h-[52px] items-center justify-between gap-3 rounded-xl border px-4 py-2 text-left transition-colors duration-150 disabled:opacity-55 ${
                   on
                     ? 'border-primary bg-primary/10'
                     : 'border-border bg-white/60'
                 }`}
               >
-                <span className='flex items-baseline gap-2'>
-                  <span className='text-base font-semibold text-title'>
-                    {v.plate}
+                <span className='flex min-w-0 flex-col'>
+                  <span className='flex items-baseline gap-2'>
+                    <span className='text-base font-semibold text-title'>
+                      {v.plate}
+                    </span>
+                    <span className='text-[14px] text-muted-foreground'>
+                      {v.model}
+                    </span>
                   </span>
-                  <span className='text-[14px] text-muted-foreground'>
-                    {v.model}
-                  </span>
+                  {!busy && (
+                    <span className='truncate text-[13px] text-muted-foreground'>
+                      {loc
+                        ? `현재 ${loc.place} · ${agoText(loc.at)}`
+                        : '운행 기록 없음'}
+                    </span>
+                  )}
                 </span>
                 {busy && (
                   <span className='text-[13px] font-semibold text-danger-fg'>
@@ -280,6 +333,16 @@ function StartForm() {
       </MSection>
 
       <MSection title='2. 출발 계기판'>
+        {vehicleId && (
+          <div className='flex items-baseline justify-between rounded-xl bg-secondary px-4 py-3'>
+            <span className='text-[14px] text-muted-foreground'>
+              직전 도착 계기판
+            </span>
+            <span className='text-base font-semibold text-title'>
+              {cur ? `${cur.toLocaleString()}km` : '기록 없음'}
+            </span>
+          </div>
+        )}
         <OdoCapture title='계기판 사진' value={start} onChange={setStart} />
         {gap && <Banner severity={gap.sev}>{gap.msg}</Banner>}
       </MSection>
@@ -294,6 +357,14 @@ function StartForm() {
               setEst(null)
             }}
           />
+          <Suggest
+            items={originSet}
+            value={origin}
+            onPick={(v) => {
+              setOrigin(v)
+              setEst(null)
+            }}
+          />
         </MField>
         <MField label='목적지'>
           <MInput
@@ -301,6 +372,14 @@ function StartForm() {
             value={destination}
             onChange={(e) => {
               setDestination(e.target.value)
+              setEst(null)
+            }}
+          />
+          <Suggest
+            items={destSet}
+            value={destination}
+            onPick={(v) => {
+              setDestination(v)
               setEst(null)
             }}
           />
@@ -336,9 +415,18 @@ function StartForm() {
         <MField label='프로젝트'>
           <MSelect value={project} onChange={(e) => setProject(e.target.value)}>
             <option value=''>선택 안 함</option>
-            {PROJECTS.map((p) => (
-              <option key={p}>{p}</option>
-            ))}
+            {projectSet.length > 0 && (
+              <optgroup label='최근 사용'>
+                {projectSet.map((p) => (
+                  <option key={`r-${p}`}>{p}</option>
+                ))}
+              </optgroup>
+            )}
+            <optgroup label='전체'>
+              {PROJECTS.map((p) => (
+                <option key={p}>{p}</option>
+              ))}
+            </optgroup>
           </MSelect>
         </MField>
       </MSection>

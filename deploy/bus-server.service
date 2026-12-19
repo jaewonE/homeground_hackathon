@@ -1,0 +1,15 @@
+# /etc/systemd/system/bus-server.service
+[Unit]
+Description=BUS 운행일지 서버 (FastAPI)
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/bus/server
+Environment=BUS_DATA_DIR=/var/lib/bus
+ExecStart=/opt/bus/server/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

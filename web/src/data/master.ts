@@ -19,6 +19,9 @@ export const ACCOUNTS = [
   '교육훈련비',
   '기타',
 ]
+/** 복귀 운행의 기본 목적지 */
+export const HQ_NAME = '서울 본사'
+
 export const TRIP_TYPES = ['외근', '국내출장', '해외출장', '본사']
 
 /** 프로젝트 목록 API 도착 전 임시 */

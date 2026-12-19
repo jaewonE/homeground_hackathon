@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { ChevronDown } from 'lucide-react'
+import { spanText } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 export function NativeSelect({
@@ -87,6 +88,28 @@ export function Two({
       {b != null && b !== '' && (
         <div className='text-[14px] text-muted-foreground'>{b}</div>
       )}
+    </div>
+  )
+}
+
+/** 시작·종료 입력 사이에 보여 주는 이용 시간 */
+export function SpanHint({
+  startAt,
+  endAt,
+}: {
+  startAt: string
+  endAt: string
+}) {
+  if (!startAt || !endAt) return null
+  const t = spanText(startAt, endAt)
+  return (
+    <div
+      className={`flex items-center gap-2 text-[14px] font-semibold ${t ? 'text-primary' : 'text-danger-fg'}`}
+      role='status'
+    >
+      <span className='h-px flex-1 bg-border' />
+      {t ? `이용 시간 ${t}` : '종료는 시작보다 늦어야 합니다'}
+      <span className='h-px flex-1 bg-border' />
     </div>
   )
 }

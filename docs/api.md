@@ -52,23 +52,31 @@
 ### `POST /api/ocr`
 세션 1(영수증) 때 만든 엔드포인트입니다. 이번 과제에서는 쓰지 않습니다.
 
-## 2. 제안: 데이터 API (Flutter·웹 공용)
+## 2. 데이터 API (Flutter·웹 공용) — 구현됨
 
-현재 화면이 쓰는 `web/src/lib/api.ts`와 1:1로 대응합니다. 타입은 `web/src/lib/types.ts`가 기준입니다.
-날짜·시각은 `YYYY-MM-DDTHH:mm`(로컬), 사진은 업로드 후 URL로 주고받는 방식을 권장합니다(지금은 data URL).
+구현: `server/app/data_api.py`. 저장은 SQLite 한 파일(`BUS_DATA_DIR`, 기본 `server/data/`)이고, 항목은 `web/src/lib/types.ts`와 같은 JSON 모양입니다.
+웹은 `web/src/lib/api.ts`가 이 API를 부릅니다. 날짜·시각은 `YYYY-MM-DDTHH:mm`(한국 시간).
+오류는 `{ "detail": "한국어 메시지" }` 와 400/404/409 상태로 돌아옵니다(Flutter는 `detail`을 그대로 보여 주면 됩니다).
+
+**사진:** 운행 등록·수정 본문에 `data:image/...;base64,...` 문자열로 보내면 서버가 파일로 저장하고 `/api/photos/<이름>` 주소로 바꿔 돌려줍니다.
+따로 업로드 API를 거치지 않아도 되고, 이미 주소인 값은 그대로 둡니다(최대 15MB).
 
 | 기능 | 메서드·경로 | 비고 |
 | --- | --- | --- |
-| 차량 목록 / 등록 / 수정 / 삭제 | `GET·POST /api/vehicles`, `PATCH·DELETE /api/vehicles/{id}` | 운행 기록·예약이 있으면 삭제 거부(409) |
-| 운행 목록 | `GET /api/trips?vehicleId=&employee=&from=&to=&kind=` | 시작 시각 내림차순 |
+| 초기 데이터 | `GET /api/meta` → `{seeded}`, `POST /api/seed`, `POST /api/reset` | 비어 있을 때만 seed 가 들어감. 웹이 첫 접속 때 자동 호출 |
+| 차량 | `GET·POST /api/vehicles`, `PATCH·DELETE /api/vehicles/{id}` | 번호 중복 409, 운행 기록·예약이 남은 차량 삭제 409 |
+| 운행 목록·단건 | `GET /api/trips`, `GET /api/trips/{id}` | 시작 시각 내림차순 |
 | 운행 시작 | `POST /api/trips` | `endAt: null`, 출발 계기판(OdoReading) 포함 |
 | 운행 종료·수정 | `PATCH /api/trips/{id}` | 도착 계기판, 주유(fuel), 통행료 등(extra), 목적지 |
 | 관리자 확인 | `POST·DELETE /api/trips/{id}/confirmation` | `{ by }` |
 | 운행 삭제 | `DELETE /api/trips/{id}` | |
-| 사진 업로드 | `POST /api/photos` → `{ url, hash, takenAt }` | 해시는 같은 사진 재사용 탐지용 |
-| 예약 목록 / 등록 / 변경 / 취소 | `GET·POST /api/reservations`, `PATCH /api/reservations/{id}`, `POST /api/reservations/{id}/cancel` | 같은 차량·겹치는 시간이면 409 |
-| 정비 계획·이력 | `GET /api/maintenance/plans`, `GET·POST /api/maintenance/logs`, `PATCH /api/maintenance/plans/{id}` | 교체 시 이력 추가 |
+| 사진 보기 | `GET /api/photos/{이름}` | |
+| 예약 | `GET·POST /api/reservations`, `PATCH /api/reservations/{id}`, `POST /api/reservations/{id}/cancel` | 같은 차량·겹치는 시간이면 409(서버가 판정) |
+| 정비 | `GET /api/maint/plans`, `GET /api/maint/logs`, `POST /api/maint/plans`, `PATCH /api/maint/plans/{id}`, `POST /api/maint/logs` | 교체 기록은 날짜 시점 누적거리를 서버가 계산(`odoOverride` 로 지정 가능) |
 | 설정 | `GET·PUT /api/settings` | `unitPrice`(원/km, 기본 190) |
+
+아직 서버로 옮기지 않은 것: 거리 역전·중복 사진·시간 오류 같은 **검증 판정**(웹 `lib/validators.ts`에 있음), **엑셀 생성**(웹 브라우저에서 만듦), 사원 목록(웹 `data/master.ts`).
+Flutter 앱이 이 셋을 쓰려면 서버로 옮기거나 같은 규칙을 앱에 구현해야 합니다.
 
 ### 모바일(Flutter) 화면 흐름 — `/m` 시안 기준
 

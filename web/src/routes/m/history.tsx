@@ -1,11 +1,16 @@
+import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ChevronRight } from 'lucide-react'
-import { dt } from '@/lib/format'
+import { EMPLOYEES } from '@/data/master'
+import { ChevronRight, Download } from 'lucide-react'
+import { toast } from 'sonner'
+import { downloadPersonal } from '@/lib/excel'
+import { dt, errMsg, nowLocal } from '@/lib/format'
 import { useSettings, useTrips, useVehicles } from '@/lib/hooks'
 import { useSession } from '@/lib/session'
 import { analyzeTrip, tripDistance, worst } from '@/lib/validators'
 import { Badge } from '@/components/ui/badge'
-import { MSection, MTitle } from '@/components/mobile'
+import { Button } from '@/components/ui/button'
+import { MField, MInput, MSection, MTitle } from '@/components/mobile'
 import { KindBadge, TripStateBadge } from '@/components/status-badge'
 
 export const Route = createFileRoute('/m/history')({ component: History })
@@ -18,6 +23,28 @@ function History() {
   const mine = all.filter((t) => t.employee === name)
   const pers = mine.filter((t) => t.kind === 'personal')
   const persKm = pers.reduce((s, t) => s + (tripDistance(t) ?? 0), 0)
+  const dept = EMPLOYEES.find((e) => e.name === name)?.dept ?? ''
+  const [ym, setYm] = useState(nowLocal().slice(0, 7))
+  const [busy, setBusy] = useState(false)
+  const exportRows = pers.filter((t) => !ym || t.startAt.startsWith(ym))
+
+  async function exportExcel() {
+    setBusy(true)
+    try {
+      const r = await downloadPersonal(
+        exportRows,
+        { dept, writer: name, unitPrice },
+        ym
+      )
+      toast.success(
+        `엑셀을 내려받았습니다 (${r.count}건${r.skipped ? ` · 거리 오류 ${r.skipped}건 제외` : ''})`
+      )
+    } catch (e) {
+      toast.error(errMsg(e))
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
     <>
@@ -36,6 +63,25 @@ function History() {
             unit='원'
           />
         </div>
+      </MSection>
+      <MSection title='개인차량 정산서'>
+        <MField label='월'>
+          <MInput
+            type='month'
+            value={ym}
+            onChange={(e) => setYm(e.target.value)}
+          />
+        </MField>
+        <Button
+          className='h-[52px] text-base font-semibold'
+          disabled={!exportRows.length || busy}
+          onClick={exportExcel}
+        >
+          <Download />
+          {exportRows.length
+            ? `엑셀 내려받기 (${exportRows.length}건)`
+            : '해당 월 개인차량 기록 없음'}
+        </Button>
       </MSection>
       {mine.length === 0 ? (
         <div className='py-16 text-center text-muted-foreground'>

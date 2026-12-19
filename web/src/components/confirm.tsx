@@ -18,6 +18,8 @@ interface Ask {
   action?: string
   /** 되돌릴 수 없는 동작이면 위험 버튼(빨강) */
   danger?: boolean
+  /** 취소 버튼 글자. 기본 '취소' */
+  cancel?: string
 }
 interface State {
   ask: Ask | null
@@ -46,7 +48,7 @@ export function ConfirmHost() {
           )}
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>취소</AlertDialogCancel>
+          <AlertDialogCancel>{ask?.cancel ?? '취소'}</AlertDialogCancel>
           <AlertDialogAction
             className={buttonVariants({
               variant: ask?.danger ? 'destructive' : 'default',

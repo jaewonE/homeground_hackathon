@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api'
-import { dt, errMsg } from '@/lib/format'
+import { dt, errMsg, spanText } from '@/lib/format'
 import { useRefresh, useReservations, useVehicles } from '@/lib/hooks'
 import type { Reservation } from '@/lib/types'
 import { overlaps } from '@/lib/validators'
@@ -18,7 +18,7 @@ import {
 } from '@/components/ui/table'
 import { Empty, PageHeader, SectionHeader } from '@/components/app-shell'
 import { confirmAsk } from '@/components/confirm'
-import { Field, NativeSelect, Two } from '@/components/form'
+import { Field, NativeSelect, SpanHint, Two } from '@/components/form'
 
 const tomorrow = (h: number) => {
   const d = new Date()
@@ -126,6 +126,7 @@ export function ReservationPanel({
                 onChange={(e) => setStartAt(e.target.value)}
               />
             </Field>
+            <SpanHint startAt={startAt} endAt={endAt} />
             <Field label='종료'>
               <Input
                 type='datetime-local'
@@ -239,7 +240,7 @@ export function ReservationPanel({
                     <TableCell className='tabular'>
                       <Two
                         a={dt(r.startAt)}
-                        b={`→ ${r.endAt.slice(0, 10) === r.startAt.slice(0, 10) ? r.endAt.slice(11, 16) : dt(r.endAt)}`}
+                        b={`→ ${r.endAt.slice(0, 10) === r.startAt.slice(0, 10) ? r.endAt.slice(11, 16) : dt(r.endAt)} · ${spanText(r.startAt, r.endAt) ?? '-'}`}
                       />
                     </TableCell>
                     <TableCell>
