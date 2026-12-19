@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './theme.css';
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  html {
+    @apply overflow-x-hidden;
+  }
+  body {
+    @apply min-h-svh w-full bg-background font-sans text-[18px] leading-7 text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold tracking-[-0.02em] text-title;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  body[data-scroll-locked] {
+    overflow: unset !important;
+  }
+}
+
+/* 유리 패널: 안에 패널을 다시 넣지 않는다 */
+.glass {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 9px 20px rgba(33, 102, 203, 0.12),
+    0 2px 4px rgba(76, 138, 219, 0.06);
+  padding: 24px;
+}
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .glass {
+    background: #f5f8fe;
+    border: 1px solid #bfd3f6;
+  }
+}
+
+/* 표: 표 자체는 투명, 행에만 옅은 색 */
+[data-slot='table-header'] tr {
+  background: rgba(239, 247, 255, 0.5);
+}
+[data-slot='table-body'] tr:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.35);
+}
+[data-slot='table-body'] tr:nth-child(even) {
+  background: rgba(243, 249, 255, 0.45);
+}
+[data-slot='table-body'] tr:hover {
+  background: rgba(235, 246, 255, 0.6);
+}
+[data-slot='table-body'] tr[data-state='selected'] {
+  background: rgba(211, 232, 255, 0.7);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.page-fade {
+  animation: page-fade 0.2s ease-out;
+}

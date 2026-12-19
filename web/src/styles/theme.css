@@ -1,0 +1,76 @@
+/* enscape 디자인 가이드 값. 밝은 화면만 쓴다(다크 모드 없음). */
+:root {
+  --radius: 12px;
+
+  --background: #edf1f6;
+  --foreground: #334155;
+  --card: #f5f8fe;
+  --card-foreground: #334155;
+  --popover: #f5f8fe;
+  --popover-foreground: #334155;
+  --primary: #003b90;
+  --primary-hover: #002b6b;
+  --primary-foreground: #ffffff;
+  --secondary: #e1eafb;
+  --secondary-foreground: #0b1f4d;
+  --muted: #f5f8fe;
+  --muted-foreground: #526174;
+  --accent: #e1eafb;
+  --accent-foreground: #0b1f4d;
+  --destructive: #dc2626;
+  --border: #bfd3f6;
+  --input: rgba(163, 196, 239, 0.53);
+  --ring: #2f6fe0;
+  --title: #0b1f4d;
+  --blue-300: #6e96e3;
+
+  --success-bg: #dcfce7;
+  --success-fg: #116530;
+  --info-bg: #dbeafe;
+  --info-fg: #003b90;
+  --warning-bg: #fef3c7;
+  --warning-fg: #8a4009;
+  --danger-bg: #fee2e2;
+  --danger-fg: #9f1239;
+}
+
+@theme inline {
+  --font-sans:
+    'Pretendard Variable', Pretendard, 'Noto Sans KR', system-ui, sans-serif;
+
+  --radius-sm: 9px;
+  --radius-md: 12px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-title: var(--title);
+  --color-blue-300: var(--blue-300);
+
+  --color-success-bg: var(--success-bg);
+  --color-success-fg: var(--success-fg);
+  --color-info-bg: var(--info-bg);
+  --color-info-fg: var(--info-fg);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-fg: var(--warning-fg);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-fg: var(--danger-fg);
+}
