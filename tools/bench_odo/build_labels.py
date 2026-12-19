@@ -193,7 +193,83 @@ def main() -> None:
     }
     labels_file = ROOT / "tools" / "bench_odo" / "labels.json"
     labels_file.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("Wrote", labels_file, "with", len(samples), "samples")
+
+    md = [
+        "# 계기판 주행거리(ODO) 벤치마크 데이터 수집 출처 및 구축 방법",
+        "",
+        "본 문서는 해커톤 시연 대비 계기판 누적 주행거리(`ODO, km`) OCR·후처리 파이프라인을 정량 검증하기 위해 구축한 **총 49장(실사 43장 + 회전 스트레스 6장)** 벤치마크 데이터셋의 **수집처, 수집 절차, 선별·정제 기준, 라이선스 및 정답 검수 내역**을 기록합니다.",
+        "",
+        "## 1. 데이터셋 구성 요약",
+        "",
+        "| 구분 (`source_group`) | 수량 | 수집 출처 | 수집 및 선별 방식 | 라이선스 / 비고 |",
+        "|---|---:|---|---|---|",
+        "| `official_dev` | **13장** | 해커톤 주최측 제공 (`오피셜/개발용/`) | 공식 배포 원본 파일 전체 전수 포함 (`13-1`/`14-1` 동일 파일 포함) | 해커톤 개발·시연 전용 (외부 반출 금지) |",
+        "| `huggingface_hendry64_odometer` | **24장** | Hugging Face [`hendry64/odometer`](https://huggingface.co/datasets/hendry64/odometer) | Datasets Server REST API로 전체 38행 조회 후 **차량용 디지털/LCD 클러스터 24장** 선별 (기계식 드럼·오토바이·TRIP 단독 사진 제외) | Hugging Face 공개 데이터셋 (`자료조사/과제용 공개 데이터셋 조사.md` 등재) |",
+        "| `wikimedia_commons` | **6장** | [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Odometers) | MediaWiki 공식 API로 `Category:Odometers` 및 국산·유럽차(`Kia Opirus`, `BMW E46`, `Peugeot 407`, `Citroën` 등) 검색 후 `km` 디지털/LCD 실사 6장 선별 | CC BY 2.0 / CC BY-SA 2.0~4.0 (저작자·원본 URL 명시) |",
+        "| `stress_rotation_no_exif` | **6장** | 공식 개발셋 6종 변형 (`tools/bench_odo/stress_rot/`) | 카카오톡 전송·화면 캡처·회전 잠금 촬영 시 발생하는 **무(無)-EXIF 90°/180°/270° 물리 픽셀 회전** 재현 | 해커톤 개발·시연 전용 (회전 복원 검증용) |",
+        "| **합계** | **49장** | **기본 실사 43장 + 스트레스 6장** | 전 항목 확대 크롭 육안 전수 검수 완료 | 모든 메타데이터·SHA-256 `labels.json` 기록 |",
+        "",
+        "---",
+        "",
+        "## 2. 데이터 수집 및 정제 원칙 (어떻게 모았는가)",
+        "",
+        "1. **안티봇·약관 위반 없는 공식 공개 채널만 사용**",
+        "   - 상용 중고차 플랫폼의 무단 대량 크롤링 대신, 과제 사전 조사 문서(`자료조사/과제용 공개 데이터셋 조사.md`)에서 확인된 **Hugging Face Datasets Server 공식 JSON API**와 **Wikimedia Commons MediaWiki 공식 REST/Action API**만 사용하여 재현성과 라이선스 투명성을 확보했습니다.",
+        "2. **해커톤 실환경 도메인 정합성 기준 필터링 (총 68장 후보 → 30장 외부 실사 엄선)**",
+        "   - **포함**: 디지털 클러스터, 세미디지털 중앙/하단 소형 LCD, 2단 트립(`TRIP A/B` 소수점 + 누적거리 정수) 병기 화면, 주행가능거리(주유 아이콘 + 3자리 `km`) 병기 화면, 야간 백라이트·유리 먼지·기울어짐·손 노출 등 실제 스마트폰 촬영 노이즈가 있는 실사.",
+        "   - **제외**: 구형 기계식 회전 드럼(아날로그 롤러) 계기판, `MILES`/`mi` 전용 계기판, 모터쇼 전시용 미주행 차량(`26km`, `66km` 등 실제 도로 주행과 동떨어진 샘플), 비차량 사진.",
+        "3. **원본 공개 데이터셋의 오라벨(Label Noise) 전수 육안 교정**",
+        "   - 공개 데이터셋 라벨을 맹신하지 않고 원본 해상도 크롭을 육안 대조하여 아래 4건을 교정·제외했습니다.",
+        "   - `hf_train_23`: 원본 라벨은 `4490`이나 확대 판독 결과 상단에 `TRIP A`가 명시된 `449.0 km`(구간거리)이므로 **벤치마크에서 제외**(구간거리를 누적거리로 읽는 오작동 방지).",
+        "   - `hf_train_14`: 원본 라벨 `802952`(오타) → 실제 LCD 표기 `ODO 80952`로 **정정**.",
+        "   - `hf_train_28`: 원본 라벨 `100088`(0 중복 오타) → 실제 LCD 표기 `ODO 10088`로 **정정**.",
+        "   - `hf_train_29`: 원본 라벨 `53693`(첫 글자 오독) → 실제 LCD 표기 `D ODO 63693`으로 **정정**.",
+        "",
+        "---",
+        "",
+        "## 3. 전체 샘플별 상세 출처 및 정답 라벨 명세",
+        "",
+        "| ID | 그룹 | 파일 경로 | 정답 ODO (km) | 계기판 특징 및 검증 비고 | 출처 / 라이선스 |",
+        "|---|---|---|---:|---|---|",
+    ]
+
+    for s in samples:
+        p = s["provenance"]
+        url = p.get("url")
+        sname = p["source_name"]
+        src_label = f"[{sname}]({url})" if url else sname
+        lic = p.get("license", "")
+        ver = p.get("verification", "")
+        desc = s["cluster_desc"]
+        if "정정" in ver:
+            desc += f" *(검수: {ver})*"
+        sid = s["id"]
+        sgrp = s["source_group"]
+        spath = s["path"]
+        sodo = s["expected_odo"]
+        md.append(f"| `{sid}` | `{sgrp}` | `{spath}` | **{sodo:,}** | {desc} | {src_label} ({lic}) |")
+
+    md += [
+        "",
+        "---",
+        "",
+        "## 4. 재현 및 벤치마크 실행 방법",
+        "",
+        "```bash",
+        "# 기본 실사 벤치마크 43장 평가 (공식 13장 + 외부 실사 30장)",
+        "server/.venv/bin/python tools/eval_odo.py",
+        "",
+        "# 공식 개발셋 13장만 단독 평가",
+        "server/.venv/bin/python tools/eval_odo.py --group official_dev",
+        "",
+        "# 무-EXIF 90°/180°/270° 물리 회전 스트레스 셋 포함 전체 49장 평가",
+        "server/.venv/bin/python tools/eval_odo.py --include-stress",
+        "```",
+        "",
+    ]
+    doc_file = ROOT / "tools" / "bench_odo" / "DATA_SOURCES.md"
+    doc_file.write_text("\n".join(md), encoding="utf-8")
+    print("Wrote", labels_file, "and", doc_file, "with", len(samples), "samples")
 
 
 if __name__ == "__main__":

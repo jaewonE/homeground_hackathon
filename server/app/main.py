@@ -14,7 +14,10 @@ MAX_BYTES = 15 * 1024 * 1024
 
 @app.on_event("startup")
 def warm() -> None:
+    from .odo import odo_engine
+
     engine()  # 첫 요청이 모델 로딩 때문에 느려지지 않도록 미리 로드
+    odo_engine()
 
 
 @app.get("/api/health")
