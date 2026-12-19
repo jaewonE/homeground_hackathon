@@ -7,6 +7,7 @@ import { api } from '@/lib/api'
 import { dt, errMsg, nowLocal } from '@/lib/format'
 import { useRefresh, useTrips, useVehicles } from '@/lib/hooks'
 import { emptyReading } from '@/lib/ocr'
+import { estimateRoute, fmtKm, fmtMin, type RouteEstimate } from '@/lib/routes'
 import { useSession } from '@/lib/session'
 import type { OdoReading, Trip, VehicleKind } from '@/lib/types'
 import { currentOdo } from '@/lib/validators'
@@ -89,6 +90,9 @@ function StartForm() {
   const [plate, setPlate] = useState('')
   const [model, setModel] = useState('')
   const [saving, setSaving] = useState(false)
+  const [est, setEst] = useState<RouteEstimate | null>(null)
+  const [estBusy, setEstBusy] = useState(false)
+  const [estErr, setEstErr] = useState('')
 
   const list = vehicles.filter((v) =>
     kind === 'corporate' ? v.kind === 'corporate' : v.owner === name
@@ -140,6 +144,19 @@ function StartForm() {
           ? '목적지를 입력하세요'
           : ''
 
+  async function checkRoute() {
+    setEstBusy(true)
+    setEstErr('')
+    setEst(null)
+    try {
+      setEst(await estimateRoute(origin.trim(), destination.trim()))
+    } catch (e) {
+      setEstErr(errMsg(e))
+    } finally {
+      setEstBusy(false)
+    }
+  }
+
   async function submit() {
     if (missing) return toast.error(missing)
     setSaving(true)
@@ -164,6 +181,13 @@ function StartForm() {
         memo: '',
         fuel: noFuel,
         extra: noExtra,
+        estimate: est
+          ? {
+              distanceMeters: est.distanceMeters,
+              durationSeconds: est.durationSeconds,
+              toll: est.toll,
+            }
+          : undefined,
       })
       await refresh()
       toast.success('운행을 시작했습니다. 안전운전하세요')
@@ -263,18 +287,42 @@ function StartForm() {
       <MSection title='3. 운행 정보'>
         <MField label='출발지'>
           <MInput
-            placeholder='예: 오창'
+            placeholder='주소 또는 장소명 (예: 오창)'
             value={origin}
-            onChange={(e) => setOrigin(e.target.value)}
+            onChange={(e) => {
+              setOrigin(e.target.value)
+              setEst(null)
+            }}
           />
         </MField>
         <MField label='목적지'>
           <MInput
-            placeholder='예: 용인 고객사'
+            placeholder='주소 또는 장소명 (예: 용인 고객사)'
             value={destination}
-            onChange={(e) => setDestination(e.target.value)}
+            onChange={(e) => {
+              setDestination(e.target.value)
+              setEst(null)
+            }}
           />
         </MField>
+        <Button
+          variant='secondary'
+          className='h-[52px] text-base font-semibold'
+          disabled={!origin.trim() || !destination.trim() || estBusy}
+          onClick={checkRoute}
+        >
+          {estBusy ? '경로 확인 중…' : '예상 경로 확인'}
+        </Button>
+        {est && (
+          <Banner severity='info'>
+            예상 {fmtKm(est.distanceMeters)} · {fmtMin(est.durationSeconds)}
+            {est.toll > 0 ? ` · 통행료 ${est.toll.toLocaleString()}원` : ''}
+            <span className='block opacity-80'>
+              {est.origin.address} → {est.destination.address}
+            </span>
+          </Banner>
+        )}
+        {estErr && <Banner severity='warn'>{estErr}</Banner>}
         <MField label='구분'>
           <MSelect
             value={tripType}

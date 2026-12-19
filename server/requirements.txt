@@ -6,3 +6,5 @@ onnxruntime
 pillow
 opencv-python-headless
 numpy
+httpx
+python-dotenv

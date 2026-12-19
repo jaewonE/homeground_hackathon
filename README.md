@@ -24,6 +24,10 @@ npm install
 npm run dev         # http://localhost:5173 (/api 는 8000 포트로 프록시)
 ```
 
+카카오 길찾기(선택): `server/.env.example`을 `server/.env`로 복사하고 `KAKAO_REST_API_KEY`를 채운 뒤 서버를 다시 시작합니다.
+카카오 개발자 콘솔에서 앱의 카카오맵·카카오모빌리티(길찾기) 사용을 켜야 합니다. 키가 없으면 해당 기능만 "키가 설정되지 않았습니다"로 안내되고 나머지는 정상 동작합니다.
+서버 가상환경을 옮겼다면 `rm -rf .venv` 후 위 명령으로 다시 만드세요(경로가 박혀 있어 `pip`·`uvicorn`이 깨집니다). `run.sh`는 `python -m uvicorn`으로 실행합니다.
+
 OCR 서버 포트를 바꾸려면 `OCR_PORT=8001 npm run dev`. 서버 없이도 화면은 동작하지만 사진 분석만 "연결할 수 없음"으로 실패합니다.
 
 빌드·검사: `npm run build` (타입 검사 + 번들), `npm run lint`.
@@ -69,6 +73,7 @@ OCR 서버 포트를 바꾸려면 `OCR_PORT=8001 npm run dev`. 서버 없이도 
 ```
 server/app/         FastAPI + RapidOCR
   main.py           /api/health, /api/odo (계기판), /api/ocr (영수증, 세션 1 잔재)
+  kakao_routes.py   /api/routes/estimate (카카오 주소 검색 + 길찾기, 예상 거리·시간·통행료)
   odo.py            ODO 후보 추출·점수화·보정 재인식
 web/src/
   routes/           화면(TanStack Router, 파일 기반). employee/ admin/ m/

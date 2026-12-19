@@ -69,6 +69,8 @@ export interface Trip {
   memo: string
   fuel: Fuel
   extra: Extra
+  /** 출발 시 확인한 예상 경로(참고용). 공식 거리는 계기판 ODO 차이 */
+  estimate?: { distanceMeters: number; durationSeconds: number; toll: number }
   confirmation?: Confirmation
   createdAt: string
 }

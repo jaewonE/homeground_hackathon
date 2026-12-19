@@ -281,10 +281,10 @@ def _extract_from_rows(rows: list[list[Box]], is_v6: bool = False) -> tuple[list
             val = _to_float(raw_s)
             if val is None or val < 100 or val > 1_500_000:
                 continue
-            # v6 엔진 저신뢰 노이즈 배제 (한글 오독은 Stage 2B hangul_boxes IoU로 별도 제거)
-            if is_v6 and confs[i] < 0.65:
+            # v6 엔진 극저신뢰 노이즈 배제 (한글 오독은 Stage 2B hangul_boxes IoU로 별도 제거)
+            if is_v6 and confs[i] < 0.54:
                 continue
-            if not is_v6 and confs[i] < 0.62:
+            if not is_v6 and confs[i] < 0.58:
                 continue
 
             digits = len(raw_s)
@@ -322,6 +322,21 @@ def _finalize(cands: list[Candidate], lines: list[str]) -> dict:
             "lines": lines,
             "reason": "누적 주행거리를 찾지 못했습니다",
         }
+
+    # 같은 위치(IoU > 0.25)에서 일부 뷰는 앞부분만('ODO 105') 읽고 다른 뷰는 전체 숫자('10511')를 읽은 경우 라벨 보너스 승계
+    for c_long in cands:
+        if not c_long.box or c_long.value < 1000:
+            continue
+        s_long = str(int(round(c_long.value)))
+        for c_short in cands:
+            if c_short is c_long or not c_short.box or c_short.value >= c_long.value:
+                continue
+            s_short = str(int(round(c_short.value)))
+            if len(s_long) > len(s_short) >= 3 and s_long.startswith(s_short) and _iou(c_long.box, c_short.box) > 0.25:
+                if "Total/ODO 라벨" in c_short.reasons and "Total/ODO 라벨" not in c_long.reasons:
+                    c_long.score += 3.2
+                    c_long.reasons.append("Total/ODO 라벨(위치승계)")
+                    break
 
     # 동일 정수값 후보들을 묶어 최고 점수를 취하고, 다중 뷰 합의(consensus) 보너스 부여
     by_val: dict[int, list[Candidate]] = {}
@@ -409,8 +424,13 @@ def _eval_upright(img: np.ndarray, thorough: bool = True) -> tuple[list[Candidat
     all_cands.extend(c2)
 
     # Stage 2B: 한국어 PP-OCRv5 (use_cls=False) — 한글 라벨('누적','주행가능','거리') 및 한글 영역 오독 필터링
+    # (단, 7세그먼트 '333'을 한글 '크크크'로 저신뢰 오독한 박스는 실제 한글 단어가 아니므로 제외)
     boxes_kr = _run_kr(im_1280, sx=s1, sy=s1)
-    hangul_boxes = [(b.x0, b.y0, b.x1, b.y1) for b in boxes_kr if HANGUL_WORD.search(b.text)]
+    hangul_boxes = [
+        (b.x0, b.y0, b.x1, b.y1)
+        for b in boxes_kr
+        if b.score >= 0.78 and HANGUL_WORD.search(b.text) and not re.fullmatch(r"[크글급ㅋ트ㄷ\s]+", b.text)
+    ]
     if hangul_boxes:
         all_cands = [
             c
@@ -435,30 +455,9 @@ def _eval_upright(img: np.ndarray, thorough: bool = True) -> tuple[list[Candidat
         im_hi, shi = _resize_max(img, 2000)
         chi, _ = _extract_from_rows(group_lines(_run_kr(im_hi, sx=shi, sy=shi)), is_v6=False)
         all_cands.extend(chi)
-        # 세그먼트 간격이 넓은 숫자('105  11') 연결을 위해 가로 0.72배 응축 뷰 보조 확인
         compact_x = cv2.resize(im_1280, None, fx=0.72, fy=1.0, interpolation=cv2.INTER_AREA)
         ccx, _ = _extract_from_rows(group_lines(_run_v6(compact_x, sx=s1 * 0.72, sy=s1)), is_v6=True)
         all_cands.extend(ccx)
-        if max((c.value for c in all_cands if c.score >= 5.5), default=0.0) >= 1000:
-            return all_cands, primary_lines
-
-    # Stage 3A: 원본 해상도 유지(최대 1700px) 하단·우하단·중앙 언샤프닝 — 야간 모션 블러 및 초소형 숫자 복원
-    h, w = img.shape[:2]
-    for rx0, ry0, rx1, ry1 in (
-        (int(w * 0.44), int(h * 0.50), int(w * 0.88), int(h * 0.88)),
-        (int(w * 0.08), int(h * 0.50), int(w * 0.56), int(h * 0.88)),
-        (int(w * 0.22), int(h * 0.28), int(w * 0.78), int(h * 0.82)),
-    ):
-        crop = img[ry0:ry1, rx0:rx1]
-        if crop.shape[0] < 24 or crop.shape[1] < 24:
-            continue
-        if max(crop.shape[:2]) > 1700:
-            crop_r, sc = _resize_max(crop, 1700)
-        else:
-            crop_r, sc = crop, 1.0
-        sharp = cv2.addWeighted(crop_r, 2.5, cv2.GaussianBlur(crop_r, (0, 0), 5), -1.5, 0)
-        ck, _ = _extract_from_rows(group_lines(_run_kr(sharp, dx=rx0, dy=ry0, sx=sc, sy=sc)), is_v6=False)
-        all_cands.extend(ck)
 
     return all_cands, primary_lines
 
@@ -470,6 +469,25 @@ def _eval_stretched(img: np.ndarray) -> list[Candidate]:
     cs_v6, _ = _extract_from_rows(group_lines(_run_v6(stretched, sx=s900 * 1.95, sy=s900)), is_v6=True)
     cs_kr, _ = _extract_from_rows(group_lines(_run_kr(stretched, sx=s900 * 1.95, sy=s900)), is_v6=False)
     return cs_v6 + cs_kr
+
+
+def _eval_quadrant_sharp(img: np.ndarray) -> list[Candidate]:
+    """하단·우하단·중앙 언샤프닝 — 정방향/회전 모두 실패했을 때 초소형·블러 숫자 복원."""
+    out: list[Candidate] = []
+    h, w = img.shape[:2]
+    for rx0, ry0, rx1, ry1 in (
+        (int(w * 0.44), int(h * 0.50), int(w * 0.88), int(h * 0.88)),
+        (int(w * 0.08), int(h * 0.50), int(w * 0.56), int(h * 0.88)),
+        (int(w * 0.22), int(h * 0.28), int(w * 0.78), int(h * 0.82)),
+    ):
+        crop = img[ry0:ry1, rx0:rx1]
+        if crop.shape[0] < 24 or crop.shape[1] < 24:
+            continue
+        crop_r, sc = _resize_max(crop, 1700) if max(crop.shape[:2]) > 1700 else (crop, 1.0)
+        sharp = cv2.addWeighted(crop_r, 2.5, cv2.GaussianBlur(crop_r, (0, 0), 5), -1.5, 0)
+        ck, _ = _extract_from_rows(group_lines(_run_kr(sharp, dx=rx0, dy=ry0, sx=sc, sy=sc)), is_v6=False)
+        out.extend(ck)
+    return out
 
 
 def read_odo(data: bytes) -> dict:
@@ -485,7 +503,7 @@ def read_odo(data: bytes) -> dict:
     if res["odo"] is not None and best_score >= 4.2 and res["confidence"] >= 0.65:
         return res
 
-    # Stage 4: EXIF 회전 태그가 유실된 90° / 270° / 180° 물리 회전 사진 복원 (비율 왜곡 확장보다 먼저 수행)
+    # Stage 4: EXIF 회전 태그가 유실된 90° / 270° / 180° 물리 회전 사진 복원
     best_res = res
     best_rot_score = best_score
     for rot_code in (cv2.ROTATE_90_CLOCKWISE, cv2.ROTATE_90_COUNTERCLOCKWISE, cv2.ROTATE_180):
@@ -500,10 +518,10 @@ def read_odo(data: bytes) -> dict:
     if best_res["odo"] is not None and best_rot_score >= 4.2 and best_res["confidence"] >= 0.65:
         return best_res
 
-    # Stage 5: 정방향 및 회전에서도 못 찾은 경우 가로 비율 압축 복원 시도 (예: 1:2 가로 찌그러짐)
-    scands = _eval_stretched(img)
-    if scands:
-        sres = _finalize(cands + scands, lines)
+    # Stage 5: 정방향 및 회전에서도 못 찾은 경우 언샤프닝 + 가로 비율 압축 복원 시도
+    extra = _eval_quadrant_sharp(img) + _eval_stretched(img)
+    if extra:
+        sres = _finalize(cands + extra, lines)
         sscore = sres["candidates"][0]["score"] if sres["candidates"] else 0.0
         if sres["odo"] is not None and sscore > best_rot_score:
             return sres

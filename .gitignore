@@ -1,4 +1,103 @@
-# 주최 측 제공 자료·사전 조사 자료는 공개 저장소에 올리지 않는다
+# ───────── 주최 측 제공 자료·사전 조사 자료: 공개 저장소에 올리지 않는다 ─────────
 오피셜/
 자료조사/
+
+# ───────── 비밀 값 (키·토큰·인증서) ─────────
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.p12
+*.jks
+*.keystore
+key.properties
+**/key.properties
+google-services.json
+GoogleService-Info.plist
+secrets.json
+service-account*.json
+
+# ───────── 운영체제·편집기 ─────────
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# ───────── 로그·임시 ─────────
+*.log
+logs/
+tmp/
+.cache/
+
+# ───────── 웹 (Vite / Node) ─────────
+node_modules/
+dist/
+dist-ssr/
+*.local
+.tanstack/
+coverage/
+.vitest-attachments/
+**/__screenshots__/
+.eslintcache
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ───────── 서버 (Python / FastAPI) ─────────
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ───────── 모바일 (Flutter / Dart) ─────────
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+.fvm/
+**/build/
+*.g.dart.bak
+# Android
+**/android/.gradle/
+**/android/captures/
+**/android/local.properties
+**/android/gradle-wrapper.jar
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+.gradle/
+local.properties
+# iOS / macOS
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/macos/Pods/
+**/macos/Flutter/ephemeral/
+xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+*.ipa
+*.apk
+*.aab
+*.dSYM*

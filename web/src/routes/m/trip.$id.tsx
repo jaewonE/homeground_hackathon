@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import { api } from '@/lib/api'
 import { dt, errMsg, nowLocal } from '@/lib/format'
 import { useRefresh, useSettings, useTrips, useVehicles } from '@/lib/hooks'
+import { fmtKm } from '@/lib/routes'
 import type { Extra, Fuel, OdoReading, Trip } from '@/lib/types'
 import { analyzeTrip, tripDistance, worst } from '@/lib/validators'
 import { Button } from '@/components/ui/button'
@@ -247,6 +248,12 @@ function Body({ trip }: { trip: Trip }) {
                   {dist.toLocaleString()}
                 </span>
                 <span className='text-muted-foreground'>km</span>
+              </div>
+            )}
+            {trip.estimate && (
+              <div className='text-[14px] text-muted-foreground'>
+                출발 시 예상 경로 {fmtKm(trip.estimate.distanceMeters)} (참고용,
+                공식 거리는 계기판 기준)
               </div>
             )}
             {issues.length > 0 && <IssueList issues={issues} />}

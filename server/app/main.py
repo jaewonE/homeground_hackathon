@@ -3,11 +3,13 @@ import time
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
+from .kakao_routes import router as routes_router
 from .ocr import group_lines, read_boxes, engine
 from .parser import parse
 
 app = FastAPI(title="Receipt OCR (local)")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app.include_router(routes_router)
 
 MAX_BYTES = 15 * 1024 * 1024
 
